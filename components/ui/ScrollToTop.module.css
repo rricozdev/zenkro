@@ -1,0 +1,62 @@
+.button {
+  --mask-bg: var(--ink);
+
+  position: fixed;
+  right: calc(clamp(16px, 3vw, 32px) + 60px);
+  bottom: clamp(16px, 3vw, 32px);
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--cream-line);
+  border-radius: var(--radius-button);
+  background: var(--ink);
+  color: var(--cream);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out),
+    visibility 0s linear 0.2s;
+}
+
+.button.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.button:hover {
+  background: var(--sky-deep);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button svg {
+  width: 19px;
+  height: 19px;
+}
+
+@media (max-width: 520px) {
+  .button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .button svg {
+    width: 17px;
+    height: 17px;
+  }
+}

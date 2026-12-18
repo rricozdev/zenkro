@@ -1,0 +1,74 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  color: var(--ink);
+  line-height: 1;
+}
+
+.light {
+  color: var(--cream);
+}
+
+.mark {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  color: var(--sky-deep);
+}
+
+.light .mark {
+  color: var(--amber);
+}
+
+.word {
+  font-family: var(--font-display);
+  font-size: var(--logo-size);
+  font-weight: 700;
+  font-stretch: 96%;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  transform: translateY(1px);
+  white-space: nowrap;
+}
+
+.accent {
+  color: var(--sky-deep);
+}
+
+.light .accent {
+  color: var(--amber);
+}
+
+.large {
+  gap: var(--space-3-5);
+}
+
+.large .mark {
+  width: 38px;
+  height: 38px;
+}
+
+.large .word {
+  font-size: var(--logo-size-lg);
+  letter-spacing: 0.15em;
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1-5) 2px;
+}
+
+@media (max-width: 520px) {
+  .mark {
+    width: 26px;
+    height: 26px;
+  }
+
+  .word {
+    font-size: var(--logo-size-sm);
+    letter-spacing: 0.12em;
+  }
+}

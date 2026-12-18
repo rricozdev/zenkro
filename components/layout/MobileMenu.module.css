@@ -1,0 +1,131 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--nav-height);
+  padding: var(--space-3) var(--gutter);
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.close {
+  --mask-hover-bg: var(--ink);
+
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius-button);
+  color: var(--ink);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.close:hover,
+.close:focus-visible {
+  color: var(--cream);
+}
+
+.nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 24px var(--gutter);
+}
+
+.nav ul {
+  width: 100%;
+}
+
+.item {
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.item:first-child {
+  border-top: 1px solid var(--ink-line);
+}
+
+.link {
+  --slot-color: var(--sky-deep);
+  --slot-flash: var(--amber);
+
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-5);
+  padding: var(--space-4) 0;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 8.5vw, 52px);
+  font-weight: 600;
+  font-stretch: 88%;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  transition:
+    color 0.2s ease,
+    padding-left 0.25s var(--ease-out);
+}
+
+.link:hover,
+.link:focus-visible,
+.linkActive {
+  color: var(--sky-deep);
+  padding-left: var(--space-2);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-6) var(--gutter) var(--space-8);
+  border-top: 1px solid var(--ink-line);
+}
+
+.note {
+  max-width: 340px;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--sky-deep);
+}
+
+@media (max-width: 520px) {
+  .link {
+    padding: var(--space-3) 0 var(--space-4);
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

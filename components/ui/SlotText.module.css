@@ -1,0 +1,48 @@
+.slot {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+  perspective: 320px;
+}
+
+.char {
+  display: inline-block;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: color var(--duration) var(--ease-out);
+}
+
+a:hover .slot .char,
+a:focus-visible .slot .char {
+  animation: jackpot-reel 640ms cubic-bezier(0.2, 0.72, 0.24, 1) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+@keyframes jackpot-reel {
+  0% {
+    transform: translateY(-130%) rotateX(120deg);
+    color: var(--slot-flash, var(--amber));
+  }
+  58% {
+    transform: translateY(14%) rotateX(-300deg);
+    color: var(--slot-flash, var(--amber));
+  }
+  82% {
+    transform: translateY(-4%) rotateX(-360deg);
+    color: var(--slot-color, currentColor);
+  }
+  100% {
+    transform: translateY(0) rotateX(-360deg);
+    color: var(--slot-color, currentColor);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a:hover .slot .char,
+  a:focus-visible .slot .char {
+    animation: none;
+  }
+}

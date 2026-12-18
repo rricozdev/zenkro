@@ -1,0 +1,140 @@
+.viewport {
+  position: fixed;
+  right: clamp(16px, 3vw, 32px);
+  bottom: clamp(16px, 3vw, 32px);
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  width: min(400px, calc(100vw - 32px));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.toast {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-4) 18px;
+  border: 1px solid var(--ink-line);
+  border-left: 3px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--white);
+  pointer-events: auto;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  color: var(--ink);
+}
+
+.icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.content {
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.message {
+  margin-top: 3px;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.close {
+  --mask-hover-bg: var(--cream);
+
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: -2px -2px 0 0;
+  border-radius: var(--radius-button);
+  color: var(--ink-soft);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.close:hover,
+.close:focus-visible {
+  color: var(--ink);
+}
+
+.success {
+  border-left-color: var(--amber);
+}
+
+.success .icon {
+  color: var(--amber-strong);
+}
+
+.error {
+  border-left-color: var(--sky-deep);
+  background: var(--sky-soft);
+}
+
+.error .icon {
+  color: var(--sky-strong);
+}
+
+.info {
+  border-left-color: var(--ink);
+}
+
+.loading {
+  border-left-color: var(--ink-soft);
+}
+
+.loading .icon {
+  color: var(--ink-soft);
+}
+
+.spin {
+  animation: toast-spin 0.9s linear infinite;
+}
+
+@keyframes toast-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 520px) {
+  .viewport {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 1.8s;
+  }
+}

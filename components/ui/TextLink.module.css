@@ -1,0 +1,39 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-1-5) 0;
+  border-bottom: 1px solid currentColor;
+  color: var(--bar-fg, var(--ink));
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.3;
+  transition:
+    color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out);
+}
+
+.link:hover {
+  color: var(--bar-hover, var(--sky-deep));
+}
+
+.link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.ink {
+  --bar-fg: var(--ink);
+  --bar-hover: var(--sky-deep);
+}
+
+.amber {
+  --bar-fg: var(--ink);
+  --bar-hover: var(--sky-deep);
+}
+
+.sky {
+  --bar-fg: var(--amber);
+  --bar-hover: var(--cream);
+}

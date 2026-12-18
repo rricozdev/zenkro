@@ -1,0 +1,123 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  pointer-events: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out);
+}
+
+.scrolled {
+  background: var(--cream);
+  border-bottom-color: var(--ink-line);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: var(--nav-height);
+  pointer-events: auto;
+}
+
+.desktopNav {
+  grid-column: 1;
+  justify-self: start;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.2vw, 32px);
+}
+
+.navLink {
+  position: relative;
+  display: inline-block;
+  padding: var(--space-1) 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  --slot-color: var(--sky-deep);
+  --slot-flash: var(--amber);
+  transition: color var(--duration) var(--ease-out);
+}
+
+.navLink:hover,
+.navLink:focus-visible,
+.navLinkActive {
+  color: var(--sky-deep);
+}
+
+.header:not(.scrolled) .navLink,
+.header:not(.scrolled) .menuButton {
+  color: var(--cream);
+}
+
+.header:not(.scrolled) .navLink {
+  --slot-color: var(--amber);
+  --slot-flash: var(--sky-soft);
+}
+
+.header:not(.scrolled) .navLink:hover,
+.header:not(.scrolled) .navLink:focus-visible,
+.header:not(.scrolled) .navLinkActive {
+  color: var(--amber);
+}
+
+.header:not(.scrolled) :focus-visible {
+  outline-color: var(--amber);
+}
+
+.brand {
+  grid-column: 2;
+  justify-self: center;
+}
+
+.cta {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.navCta {
+  min-height: 42px;
+  padding: 0 var(--space-5);
+  font-size: var(--text-sm);
+}
+
+.menuButton {
+  display: none;
+  grid-column: 1;
+  justify-self: start;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-left: -var(--space-2-5);
+  color: var(--ink);
+}
+
+.menuButton svg {
+  width: 26px;
+  height: 26px;
+}
+
+@media (max-width: 1080px) {
+  .navList {
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 960px) {
+  .desktopNav,
+  .cta {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
