@@ -28,6 +28,9 @@
 }
 
 .columnTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   margin-bottom: var(--space-4);
   font-family: var(--font-body);
   font-size: var(--text-sm);
@@ -37,6 +40,13 @@
   color: var(--amber);
 }
 
+.titleIcon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  stroke-width: 2;
+}
+
 .links {
   display: flex;
   flex-direction: column;
@@ -44,7 +54,9 @@
 }
 
 .link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   width: fit-content;
   padding: 0;
   font-size: var(--text-sm);
@@ -53,15 +65,34 @@
   transition: color 0.2s ease;
 }
 
+.linkIcon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--amber);
+  opacity: 0.72;
+  stroke-width: 1.9;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s var(--ease-out);
+}
+
 .link:hover {
   color: var(--cream);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
+.link:hover .linkIcon,
+.link:focus-visible .linkIcon {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
 .backToTop {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   width: fit-content;
   padding: 0;
   font-size: var(--text-sm);
@@ -72,6 +103,12 @@
 
 .backToTop:hover {
   color: var(--cream);
+}
+
+.backToTop:hover .linkIcon,
+.backToTop:focus-visible .linkIcon {
+  opacity: 1;
+  transform: translateY(-2px);
 }
 
 .footer :focus-visible {

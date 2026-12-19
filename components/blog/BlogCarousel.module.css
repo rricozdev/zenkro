@@ -1,0 +1,117 @@
+.root {
+  --carousel-gap: clamp(28px, 4vw, 52px);
+
+  width: 100%;
+}
+
+.viewport {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+
+.viewport:active {
+  cursor: grabbing;
+}
+
+.container {
+  display: flex;
+  align-items: stretch;
+  gap: var(--carousel-gap);
+}
+
+.slide {
+  display: flex;
+  flex: 0 0 calc((100% - var(--carousel-gap)) / 2);
+  min-width: 0;
+}
+
+.slide > * {
+  width: 100%;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink-line);
+  cursor: pointer;
+  transition:
+    width 0.25s var(--ease-out),
+    background-color 0.2s ease;
+}
+
+.dot[aria-current="true"] {
+  width: 24px;
+  background: var(--ink);
+}
+
+.dot:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.arrows {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--ink);
+  transition:
+    background-color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    opacity 0.2s var(--ease-out);
+}
+
+.control:hover:not(:disabled),
+.control:focus-visible:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.control:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.control svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 760px) {
+  .slide {
+    flex-basis: 100%;
+  }
+}

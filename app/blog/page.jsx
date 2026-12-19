@@ -1,0 +1,234 @@
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import FeaturedPost from "@/components/blog/FeaturedPost";
+import PostCard from "@/components/blog/PostCard";
+import BlogCarousel from "@/components/blog/BlogCarousel";
+import Reveal from "@/components/ui/Reveal";
+import { blogCategories } from "@/data/blog";
+import { site } from "@/data/site";
+import { getPublishedPosts } from "@/lib/blog";
+import styles from "./BlogIndex.module.css";
+
+const title = "Blog de Zenkro — Ingeniería de software, IA y tecnología";
+const description =
+  "Artículos sobre ingeniería de software, inteligencia artificial, tecnología y transformación digital, con criterio técnico y orientación práctica para empresas.";
+const ogImage = {
+  url: "/bg.webp",
+  width: 1672,
+  height: 941,
+  alt: "Blog de Zenkro",
+};
+
+export const metadata = {
+  title,
+  description,
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    url: "/blog",
+    title,
+    description,
+    locale: "es_ES",
+    type: "website",
+    siteName: "Zenkro",
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [ogImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+function buildStructuredData(posts) {
+  const siteUrl = site.url;
+  const blogUrl = `${siteUrl}/blog`;
+
+  const blog = {
+    "@type": "Blog",
+    "@id": `${blogUrl}#blog`,
+    name: "Blog de Zenkro",
+    description,
+    url: blogUrl,
+    inLanguage: "es",
+    publisher: { "@id": `${siteUrl}/#organization` },
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.description,
+      datePublished: post.date,
+      ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
+      url: `${blogUrl}/${post.slug}`,
+      author: { "@type": "Organization", name: post.author },
+    })),
+  };
+
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Inicio",
+        item: `${siteUrl}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: blogUrl,
+      },
+    ],
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [blog, breadcrumb],
+  };
+}
+
+export default function BlogPage() {
+  const posts = getPublishedPosts();
+  const [featured, ...rest] = posts;
+  const jsonLd = JSON.stringify(buildStructuredData(posts)).replace(
+    /</g,
+    "\\u003c"
+  );
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd }}
+      />
+      <Navbar />
+      <main id="contenido" tabIndex={-1} className={styles.main}>
+        <header className={styles.hero}>
+          <div className={`container ${styles.inner}`}>
+            <Reveal className={styles.heroTop} distance={8}>
+              <p className={styles.kicker}>Zenkro / Cuaderno de trabajo</p>
+              <p className={styles.kickerMeta}>
+                Software · IA · Operación digital
+              </p>
+            </Reveal>
+
+            <Reveal className={styles.heroGrid} delay={0.05} distance={14}>
+              <h1 className={styles.title}>Blog</h1>
+              <div className={styles.heroIntro}>
+                <p>
+                  Publicamos sobre ingeniería de software, inteligencia
+                  artificial, tecnología y transformación digital. Criterios,
+                  límites y decisiones para llevar a la operación de una
+                  empresa, sin titulares vacíos.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal className={styles.categories} delay={0.1} distance={10}>
+              <h2 className={styles.categoriesTitle}>Categorías</h2>
+              <div className={styles.marquee}>
+                <div className={styles.marqueeTrack}>
+                  {[false, true].map((duplicate) => (
+                    <ul
+                      key={duplicate ? "duplicate" : "original"}
+                      className={styles.categoryList}
+                      aria-hidden={duplicate ? "true" : undefined}
+                    >
+                      {blogCategories.map((category, index) => (
+                        <li key={category.slug} className={styles.categoryItem}>
+                          <span className={styles.categoryIndex}>
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          {category.name}
+                        </li>
+                      ))}
+                    </ul>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </header>
+
+        {posts.length === 0 ? (
+          <section className={styles.empty} aria-labelledby="empty-title">
+            <div className={`container ${styles.inner}`}>
+              <h2 id="empty-title" className={styles.emptyTitle}>
+                Todavía estamos escribiendo.
+              </h2>
+              <p className={styles.emptyText}>
+                Pronto publicaremos notas sobre ingeniería, automatización e
+                inteligencia artificial aplicada.
+              </p>
+            </div>
+          </section>
+        ) : (
+          <>
+            <section
+              className={styles.featuredSection}
+              aria-labelledby="featured-title"
+            >
+              <div className={`container ${styles.inner}`}>
+                <Reveal className={styles.sectionHead} distance={10}>
+                  <h2 id="featured-title" className={styles.sectionTitle}>
+                    01 / Destacado
+                  </h2>
+                  <p className={styles.sectionNote}>Lectura principal</p>
+                </Reveal>
+                <Reveal delay={0.06} distance={16}>
+                  <FeaturedPost post={featured} />
+                </Reveal>
+              </div>
+            </section>
+
+            {rest.length > 0 && (
+              <section
+                className={styles.listing}
+                aria-labelledby="publicaciones-title"
+              >
+                <div className={`container ${styles.inner}`}>
+                  <Reveal className={styles.sectionHead} distance={10}>
+                    <h2 id="publicaciones-title" className={styles.sectionTitle}>
+                      02 / Publicaciones
+                    </h2>
+                    <p className={styles.sectionNote}>
+                      {posts.length} {posts.length === 1 ? "artículo" : "artículos"}
+                    </p>
+                  </Reveal>
+                  <Reveal delay={0.06} distance={14}>
+                    <BlogCarousel
+                      label="Publicaciones del blog"
+                      slides={rest.map((post, index) => ({
+                        key: post.slug,
+                        node: (
+                          <PostCard
+                            post={{
+                              slug: post.slug,
+                              title: post.title,
+                              description: post.description,
+                              category: post.category,
+                              coverImage: post.coverImage,
+                              coverImageAlt: post.coverImageAlt,
+                              date: post.date,
+                              readingTime: post.readingTime,
+                            }}
+                            index={index + 1}
+                          />
+                        ),
+                      }))}
+                    />
+                  </Reveal>
+                </div>
+              </section>
+            )}
+          </>
+        )}
+      </main>
+      <Footer />
+    </>
+  );
+}

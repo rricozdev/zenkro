@@ -1,4 +1,4 @@
-import Link from "next/link";
+import LandingLink from "@/components/layout/LandingLink";
 import styles from "./Button.module.css";
 
 export default function Button({
@@ -32,9 +32,9 @@ export default function Button({
 
   if (href) {
     return (
-      <Link href={href} className={classes} {...rest}>
+      <LandingLink href={href} className={classes} {...rest}>
         {content}
-      </Link>
+      </LandingLink>
     );
   }
 

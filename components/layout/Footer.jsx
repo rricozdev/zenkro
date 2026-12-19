@@ -1,8 +1,27 @@
-import Link from "next/link";
 import { FaFacebookF, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
+import {
+  ArrowUpIcon,
+  ChartNoAxesColumnIcon,
+  Code2Icon,
+  LayersIcon,
+  MailIcon,
+  MessageCircleIcon,
+  MonitorIcon,
+  PenToolIcon,
+  ShoppingCartIcon,
+} from "lucide-react";
 import Logo from "@/components/brand/Logo";
 import { navLinks, services, site } from "@/data/site";
+import LandingLink from "./LandingLink";
 import styles from "./Footer.module.css";
+
+const serviceIcons = {
+  monitor: MonitorIcon,
+  code: Code2Icon,
+  cart: ShoppingCartIcon,
+  pen: PenToolIcon,
+  chart: ChartNoAxesColumnIcon,
+};
 
 const socialLinks = [
   {
@@ -30,13 +49,13 @@ export default function Footer() {
       <div className="container">
         <div className={styles.top}>
           <div className={styles.brand}>
-            <Link
+            <LandingLink
               href="#inicio"
               className={styles.logoLink}
               aria-label="Zenkro, volver al inicio"
             >
               <Logo light large />
-            </Link>
+            </LandingLink>
             <p className={styles.brandText}>
               Estudio de diseño y desarrollo web. Construimos experiencias
               digitales claras, rápidas y hechas para durar.
@@ -48,44 +67,67 @@ export default function Footer() {
             <ul className={styles.links}>
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className={styles.link}>
+                  <LandingLink href={link.href} className={styles.link}>
                     {link.label}
-                  </Link>
+                  </LandingLink>
                 </li>
               ))}
             </ul>
           </nav>
 
           <nav className={styles.column} aria-label="Servicios">
-            <h3 className={styles.columnTitle}>Servicios</h3>
+            <h3 className={styles.columnTitle}>
+              <LayersIcon className={styles.titleIcon} aria-hidden="true" />
+              Servicios
+            </h3>
             <ul className={styles.links}>
-              {services.map((service) => (
-                <li key={service.slug}>
-                  <Link href={`#${service.slug}`} className={styles.link}>
-                    {service.title}
-                  </Link>
-                </li>
-              ))}
+              {services.map((service) => {
+                const Icon = serviceIcons[service.icon] || LayersIcon;
+
+                return (
+                  <li key={service.slug}>
+                    <LandingLink
+                      href={`#${service.slug}`}
+                      className={styles.link}
+                    >
+                      <Icon className={styles.linkIcon} aria-hidden="true" />
+                      {service.title}
+                    </LandingLink>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
           <nav className={styles.column} aria-label="Contacto">
-            <h3 className={styles.columnTitle}>Contacto</h3>
+            <h3 className={styles.columnTitle}>
+              <MailIcon className={styles.titleIcon} aria-hidden="true" />
+              Contacto
+            </h3>
             <ul className={styles.links}>
               <li>
                 <a href="mailto:contacto@zenkro.com.co" className={styles.link}>
+                  <MailIcon className={styles.linkIcon} aria-hidden="true" />
                   contacto@zenkro.com.co
                 </a>
               </li>
               <li>
-                <Link href="#contacto" className={styles.link}>
+                <LandingLink href="#contacto" className={styles.link}>
+                  <MessageCircleIcon
+                    className={styles.linkIcon}
+                    aria-hidden="true"
+                  />
                   Cuéntanos tu proyecto
-                </Link>
+                </LandingLink>
               </li>
               <li>
-                <Link href="#inicio" className={styles.backToTop}>
+                <LandingLink href="#inicio" className={styles.backToTop}>
+                  <ArrowUpIcon
+                    className={styles.linkIcon}
+                    aria-hidden="true"
+                  />
                   Volver arriba
-                </Link>
+                </LandingLink>
               </li>
             </ul>
           </nav>

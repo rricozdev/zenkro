@@ -22,10 +22,15 @@ export default function Logo({
   );
 }
 
-export function LogoLink({ light = false, large = false, className = "" }) {
+export function LogoLink({
+  href = "/",
+  light = false,
+  large = false,
+  className = "",
+}) {
   return (
     <Link
-      href="#inicio"
+      href={href}
       className={`${styles.logoLink} ${light ? styles.light : ""} ${className}`}
       aria-label="Zenkro, volver al inicio"
     >

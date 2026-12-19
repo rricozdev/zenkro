@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiX } from "react-icons/fi";
 import { navLinks } from "@/data/site";
 import Logo from "@/components/brand/Logo";
 import SlotText from "@/components/ui/SlotText";
+import LandingLink from "./LandingLink";
 import styles from "./MobileMenu.module.css";
 
 export default function MobileMenu({ onClose, returnFocus, activeHref }) {
@@ -82,7 +82,9 @@ export default function MobileMenu({ onClose, returnFocus, activeHref }) {
       transition={{ duration: reduceMotion ? 0.01 : 0.25, ease: "easeOut" }}
     >
       <div className={styles.top}>
-        <Logo />
+        <LandingLink href="/" aria-label="Zenkro, volver al inicio" onClick={handleNavigate}>
+          <Logo />
+        </LandingLink>
         <button
           ref={closeRef}
           type="button"
@@ -108,18 +110,22 @@ export default function MobileMenu({ onClose, returnFocus, activeHref }) {
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
-              <Link
+              <LandingLink
                 href={link.href}
                 className={`${styles.link} ${
                   activeHref === link.href ? styles.linkActive : ""
                 }`}
                 aria-current={
-                  activeHref === link.href ? "location" : undefined
+                  activeHref === link.href
+                    ? link.href === "/blog"
+                      ? "page"
+                      : "location"
+                    : undefined
                 }
                 onClick={handleNavigate}
               >
                 <SlotText text={link.label} />
-              </Link>
+              </LandingLink>
             </motion.li>
           ))}
         </ul>
@@ -127,9 +133,9 @@ export default function MobileMenu({ onClose, returnFocus, activeHref }) {
 
       <div className={styles.bottom}>
         <p className={styles.note}>Diseño y desarrollo web con criterio técnico y atención al detalle.</p>
-        <Link href="#contacto" className={styles.contact} onClick={handleNavigate}>
+        <LandingLink href="#contacto" className={styles.contact} onClick={handleNavigate}>
           Hablemos de tu proyecto
-        </Link>
+        </LandingLink>
       </div>
     </motion.div>
   );
