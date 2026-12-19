@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { getLenis } from "@/components/animation/lenis";
+import { scrollToHashTarget } from "@/components/animation/lenis";
 
 const SCROLL_STORAGE_KEY = "zenkro:scroll-target";
 
@@ -38,22 +38,7 @@ function scrollToTarget(id, attempt = 0) {
     return;
   }
 
-  const navHeight =
-    Number.parseFloat(
-      getComputedStyle(document.documentElement).getPropertyValue(
-        "--nav-height"
-      )
-    ) || 84;
-  const top =
-    target.getBoundingClientRect().top + window.scrollY - navHeight - 16;
-  const lenis = getLenis();
-
-  if (lenis) {
-    lenis.scrollTo(top, { immediate: true });
-    return;
-  }
-
-  window.scrollTo({ top, behavior: "auto" });
+  scrollToHashTarget(id);
 }
 
 export default function HashScroll() {

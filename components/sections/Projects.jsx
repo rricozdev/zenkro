@@ -8,9 +8,7 @@ export default function Projects() {
   return (
     <section className={styles.section} id="proyectos" aria-label="Proyectos">
       <ProjectsCarousel
-        title="Proyectos"
-        eyebrow="Clientes"
-        description="Webs a medida para negocios de envases, gimnasios, logística y eventos"
+        description="Webs para negocios que venden: gimnasios, envases, logística y eventos"
         items={projects}
       />
 

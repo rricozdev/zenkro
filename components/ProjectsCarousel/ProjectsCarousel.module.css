@@ -13,6 +13,17 @@
   margin-bottom: clamp(28px, 3.4vw, 44px);
 }
 
+.headerCentered {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+}
+
+.headerCentered .description {
+  max-width: 720px;
+  padding-bottom: 0;
+}
+
 .eyebrow {
   grid-column: 1 / -1;
   display: flex;

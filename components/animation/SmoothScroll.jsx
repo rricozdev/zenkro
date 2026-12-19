@@ -18,7 +18,6 @@ export default function SmoothScroll() {
       smoothWheel: true,
       wheelMultiplier: 0.92,
       touchMultiplier: 1.15,
-      anchors: true,
       autoToggle: true,
     });
 

@@ -2,11 +2,17 @@ import Image from "next/image";
 import styles from "./ProjectsCarousel.module.css";
 
 export default function ProjectsCarousel({ title, items, eyebrow, description }) {
+  const hasHeading = Boolean(eyebrow || title);
+
   return (
     <div className={styles.root}>
-      <header className={styles.header}>
+      <header
+        className={`${styles.header} ${
+          hasHeading ? "" : styles.headerCentered
+        }`}
+      >
         {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
-        <h2 className={styles.title}>{title}</h2>
+        {title ? <h2 className={styles.title}>{title}</h2> : null}
         {description ? (
           <p className={styles.description}>{description}</p>
         ) : null}
