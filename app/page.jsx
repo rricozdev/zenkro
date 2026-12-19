@@ -4,6 +4,7 @@ import Hero from "@/components/sections/Hero";
 import StudioBand from "@/components/sections/StudioBand";
 import Services from "@/components/sections/Services";
 import Projects from "@/components/sections/Projects";
+import Testimonials from "@/components/testimonials/Testimonials";
 import Contact from "@/components/sections/Contact";
 import {
   buildOrganizationNode,
@@ -43,6 +44,7 @@ export default function Home() {
         <StudioBand />
         <Services />
         <Projects />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />

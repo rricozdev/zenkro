@@ -1,7 +1,7 @@
-import envasesBh from "@/public/proyectos/envases_bh.webp";
-import envasesLaMerced from "@/public/proyectos/envases_la_merced.webp";
-import experienciasGadol from "@/public/proyectos/experiencias_gadol.webp";
-import trainningMax from "@/public/proyectos/trainningmax.webp";
+import envasesBh from "@/public/proyectos/envases_bh-v2.webp";
+import envasesLaMerced from "@/public/proyectos/envases_la_merced-v2.webp";
+import experienciasGadol from "@/public/proyectos/experiencias_gadol-v2.webp";
+import trainningMax from "@/public/proyectos/trainningmax-v2.webp";
 
 export const projects = [
   {
@@ -9,7 +9,8 @@ export const projects = [
     category: "Sitio corporativo",
     title: "Envases BH",
     src: envasesBh,
-    alt: "Portada del sitio de Envases BH con envases PET y su menú de navegación",
+    alt: "Logo de Envases BH",
+    logoScale: 0.8,
     href: "https://envasesbh.mx",
   },
   {
@@ -17,7 +18,7 @@ export const projects = [
     category: "Catálogo y sucursales",
     title: "Envases La Merced",
     src: envasesLaMerced,
-    alt: "Portada del sitio de Envases La Merced con botellas PET y su menú de navegación",
+    alt: "Logo de Envases La Merced",
     href: "https://www.envaseslamerced.mx/",
   },
   {
@@ -25,7 +26,7 @@ export const projects = [
     category: "Eventos y renta",
     title: "Experiencias Gadol Rentas",
     src: experienciasGadol,
-    alt: "Portada del sitio de Experiencias Gadol Rentas con una carpa iluminada para eventos",
+    alt: "Logo de Experiencias Gadol Rentas",
     href: "https://experienciasgadolrentas.com.mx",
   },
   {
@@ -33,7 +34,8 @@ export const projects = [
     category: "Gimnasio y fitness",
     title: "Trainning Max Gym",
     src: trainningMax,
-    alt: "Portada del sitio de Trainning Max Gym",
+    alt: "Logo de Trainning Max Gym",
+    logoScale: 1.18,
     href: "https://trainningmaxgym.com",
   },
 ];

@@ -49,146 +49,75 @@
 
 .viewport {
   overflow: hidden;
-  cursor: grab;
-  touch-action: pan-y pinch-zoom;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
 }
 
-.viewport:active {
-  cursor: grabbing;
-}
+.track {
+  --logo-gap: clamp(24px, 4vw, 56px);
 
-.container {
   display: flex;
-  gap: var(--space-5);
-  user-select: none;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+  will-change: transform;
 }
 
-.slide {
-  flex: 0 0 auto;
-  min-width: 0;
+.viewport:hover .track,
+.viewport:focus-within .track {
+  animation-play-state: paused;
 }
 
-.card {
+.group {
   display: flex;
-  flex-direction: column;
-  width: 250px;
-  height: 420px;
-  overflow: hidden;
-  border: 1px solid var(--cream-line);
-  border-radius: var(--radius-card);
-  background: var(--ink-2);
-  color: var(--cream);
-  cursor: pointer;
-  transition:
-    border-color 0.25s var(--ease-out),
-    transform 0.3s var(--ease-out);
+  flex: none;
+  align-items: center;
+  gap: var(--logo-gap);
+  padding-right: var(--logo-gap);
 }
 
-.card:hover {
-  border-color: var(--amber);
-  transform: translateY(-4px);
-}
-
-.card:focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: 4px;
-}
-
-.frame {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  background: var(--ink);
+.logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 120px;
 }
 
 .image {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  object-position: center;
+  transform: scale(var(--logo-scale, 1));
   -webkit-user-drag: none;
   transition: transform 0.5s var(--ease-out);
 }
 
-.card:hover .image {
-  transform: scale(1.025);
+.logo:hover .image {
+  transform: scale(calc(var(--logo-scale, 1) * 1.025));
 }
 
-.cardFooter {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  justify-content: center;
-  height: 108px;
-  padding: var(--space-4);
-  border-top: 1px solid var(--cream-line);
-}
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
 
-.category {
-  margin-bottom: var(--space-1-5);
-  font-size: var(--text-2xs);
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--amber);
-}
-
-.cardTitle {
-  font-family: var(--font-display);
-  font-size: var(--heading-xs);
-  font-weight: 600;
-  font-stretch: 90%;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  color: var(--cream);
-}
-
-.controls {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--space-2);
-  margin-top: var(--space-6);
-}
-
-.control {
-  --mask-hover-bg: var(--cream);
-
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--cream-line);
-  border-radius: var(--radius-button);
-  background: transparent;
-  color: var(--cream);
-  transition:
-    background-color 0.2s var(--ease-out),
-    border-color 0.2s var(--ease-out),
-    color 0.2s var(--ease-out),
-    opacity 0.2s var(--ease-out);
-}
-
-.control:hover:not(:disabled),
-.control:focus-visible:not(:disabled) {
-  border-color: var(--cream);
-  color: var(--ink);
-}
-
-.control:focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: 3px;
-}
-
-.control:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.control svg {
-  width: 18px;
-  height: 18px;
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 @media (max-width: 760px) {
@@ -201,27 +130,45 @@
     max-width: 52ch;
     padding-bottom: 0;
   }
+
+  .track {
+    --logo-gap: 20px;
+  }
 }
 
 @media (min-width: 640px) {
-  .card {
+  .logo {
     width: 280px;
-    height: 450px;
+    height: 140px;
   }
 }
 
 @media (min-width: 1024px) {
-  .container {
-    gap: var(--space-6);
+  .logo {
+    width: 320px;
+    height: 160px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
-  .card {
-    width: 300px;
-    height: 480px;
+  .track {
+    width: auto;
+    animation: none;
   }
 
-  .cardFooter {
-    height: 120px;
-    padding: var(--space-4) var(--space-5);
+  .group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .group[aria-hidden="true"] {
+    display: none;
   }
 }
