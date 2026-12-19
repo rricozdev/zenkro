@@ -13,6 +13,12 @@ import {
   getRelatedPosts,
   renderMarkdown,
 } from "@/lib/blog";
+import {
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+  buildOrganizationNode,
+  buildWebSiteNode,
+} from "@/lib/schema";
 import styles from "./BlogPost.module.css";
 
 export const dynamicParams = false;
@@ -28,7 +34,7 @@ export async function generateMetadata({ params }) {
   if (!post) notFound();
 
   const articleUrl = `/blog/${post.slug}`;
-  const title = `${post.title} | Blog de Zenkro`;
+  const title = `${post.seoTitle || post.title} | Zenkro`;
   const ogImage = post.coverImage
     ? {
         url: post.coverImage,
@@ -94,19 +100,9 @@ function buildStructuredData(post) {
     inLanguage: "es",
     articleSection: post.category,
     keywords: post.tags.join(", "),
-    author: {
-      "@type": "Organization",
-      name: post.author,
-    },
-    publisher: {
-      "@type": "Organization",
-      "@id": `${siteUrl}/#organization`,
-      name: "Zenkro",
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteUrl}/logo.png`,
-      },
-    },
+    author: { "@id": ORGANIZATION_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    isPartOf: { "@id": WEBSITE_ID },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": articleUrl,
@@ -140,7 +136,12 @@ function buildStructuredData(post) {
 
   return {
     "@context": "https://schema.org",
-    "@graph": [article, breadcrumb],
+    "@graph": [
+      buildOrganizationNode(),
+      buildWebSiteNode(),
+      article,
+      breadcrumb,
+    ],
   };
 }
 

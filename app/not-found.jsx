@@ -5,10 +5,6 @@ import styles from "./not-found.module.css";
 export const metadata = {
   title: "Página no encontrada — Zenkro",
   description: "La página que buscas no existe o ha cambiado de dirección.",
-  robots: {
-    index: false,
-    follow: false,
-  },
 };
 
 export default function NotFound() {

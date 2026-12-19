@@ -5,41 +5,23 @@ import StudioBand from "@/components/sections/StudioBand";
 import Services from "@/components/sections/Services";
 import Projects from "@/components/sections/Projects";
 import Contact from "@/components/sections/Contact";
-import { services, site } from "@/data/site";
+import {
+  buildOrganizationNode,
+  buildWebSiteNode,
+} from "@/lib/schema";
+
+export const metadata = {
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
 
 function buildStructuredData() {
-  const siteUrl = site.url;
-  const socialLinks = [
-    "https://www.facebook.com/profile.php?id=61591289406893",
-    "https://www.linkedin.com/in/ricardo-ricoz/",
-  ];
-
-  const organization = {
-    "@type": "ProfessionalService",
-    "@id": `${siteUrl}/#organization`,
-    name: "Zenkro",
-    url: siteUrl,
-    description:
-      "Estudio de diseño y desarrollo web. Creamos sitios a medida, tiendas online e identidades digitales que convierten visitas en clientes.",
-    image: `${siteUrl}/bg.webp`,
-    logo: `${siteUrl}/logo.png`,
-    telephone: `+${site.whatsapp}`,
-    sameAs: socialLinks,
-    knowsAbout: services.map((service) => service.title),
-  };
-
-  const website = {
-    "@type": "WebSite",
-    "@id": `${siteUrl}/#website`,
-    url: siteUrl,
-    name: "Zenkro",
-    inLanguage: "es",
-    publisher: { "@id": organization["@id"] },
-  };
-
   return {
     "@context": "https://schema.org",
-    "@graph": [organization, website],
+    "@graph": [buildOrganizationNode(), buildWebSiteNode()],
   };
 }
 

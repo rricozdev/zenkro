@@ -1,4 +1,4 @@
-import { FaFacebookF, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
+import { FaFacebookF, FaWhatsapp } from "react-icons/fa6";
 import {
   ArrowUpIcon,
   ChartNoAxesColumnIcon,
@@ -28,11 +28,6 @@ const socialLinks = [
     label: "Facebook",
     href: "https://www.facebook.com/profile.php?id=61591289406893",
     Icon: FaFacebookF,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/ricardo-ricoz/",
-    Icon: FaLinkedinIn,
   },
   {
     label: "WhatsApp",

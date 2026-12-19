@@ -1,5 +1,6 @@
 ---
-title: "Inteligencia artificial en las empresas: aplicaciones, costes y limitaciones"
+title: "Inteligencia artificial en las empresas: usos, costes y límites"
+seoTitle: "IA en las empresas: usos, costes y límites"
 slug: "inteligencia-artificial-empresas"
 description: "Qué problemas empresariales resuelve bien la inteligencia artificial, qué cuesta operarla y qué límites conviene aceptar antes de construir un producto."
 date: "2026-12-15"

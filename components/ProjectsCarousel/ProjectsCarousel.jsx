@@ -64,7 +64,8 @@ export default function ProjectsCarousel({
                   <Image
                     src={item.src}
                     alt={item.alt}
-                    fill
+                    width={item.src.width}
+                    height={item.src.height}
                     sizes="(max-width: 640px) 250px, 300px"
                     className={styles.image}
                   />

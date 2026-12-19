@@ -7,3 +7,6 @@ build
 npm-debug.log*
 .env*
 !.env.example
+/docs/
+/AUDITORIA_SEO_IDENTIDAD_ZENKRO.md
+/IMPLEMENTACION_SEO_FASE_1.md

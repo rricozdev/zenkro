@@ -20,7 +20,6 @@ const ogImage = {
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  alternates: { canonical: "/" },
   title,
   description,
   keywords: [
@@ -49,10 +48,6 @@ export const metadata = {
     title,
     description,
     images: [ogImage],
-  },
-  robots: {
-    index: true,
-    follow: true,
   },
   icons: {
     icon: [

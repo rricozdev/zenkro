@@ -1,5 +1,6 @@
 ---
 title: "¿Cuándo necesita una empresa un software a medida?"
+seoTitle: "¿Cuándo necesita software a medida una empresa?"
 slug: "cuando-necesita-una-empresa-software-a-medida"
 description: "Claves para decidir entre adaptar herramientas existentes o construir un software propio: señales, costes ocultos, alcance y mantenimiento."
 date: "2026-11-18"

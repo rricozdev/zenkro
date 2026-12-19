@@ -13,7 +13,8 @@ export default function BlogCover({
         <Image
           src={post.coverImage}
           alt={post.coverImageAlt}
-          fill
+          width={1600}
+          height={900}
           sizes={sizes}
           priority={priority}
           className={styles.coverImage}

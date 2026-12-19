@@ -7,11 +7,17 @@ import Reveal from "@/components/ui/Reveal";
 import { blogCategories } from "@/data/blog";
 import { site } from "@/data/site";
 import { getPublishedPosts } from "@/lib/blog";
+import {
+  ORGANIZATION_ID,
+  WEBSITE_ID,
+  buildOrganizationNode,
+  buildWebSiteNode,
+} from "@/lib/schema";
 import styles from "./BlogIndex.module.css";
 
 const title = "Blog de Zenkro — Ingeniería de software, IA y tecnología";
 const description =
-  "Artículos sobre ingeniería de software, inteligencia artificial, tecnología y transformación digital, con criterio técnico y orientación práctica para empresas.";
+  "Artículos sobre ingeniería de software, inteligencia artificial y transformación digital, con criterio técnico y orientación práctica para empresas.";
 const ogImage = {
   url: "/bg.webp",
   width: 1672,
@@ -55,7 +61,8 @@ function buildStructuredData(posts) {
     description,
     url: blogUrl,
     inLanguage: "es",
-    publisher: { "@id": `${siteUrl}/#organization` },
+    publisher: { "@id": ORGANIZATION_ID },
+    isPartOf: { "@id": WEBSITE_ID },
     blogPost: posts.map((post) => ({
       "@type": "BlogPosting",
       headline: post.title,
@@ -63,7 +70,8 @@ function buildStructuredData(posts) {
       datePublished: post.date,
       ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
       url: `${blogUrl}/${post.slug}`,
-      author: { "@type": "Organization", name: post.author },
+      author: { "@id": ORGANIZATION_ID },
+      publisher: { "@id": ORGANIZATION_ID },
     })),
   };
 
@@ -87,7 +95,12 @@ function buildStructuredData(posts) {
 
   return {
     "@context": "https://schema.org",
-    "@graph": [blog, breadcrumb],
+    "@graph": [
+      buildOrganizationNode(),
+      buildWebSiteNode(),
+      blog,
+      breadcrumb,
+    ],
   };
 }
 

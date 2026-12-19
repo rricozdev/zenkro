@@ -1,5 +1,6 @@
 ---
 title: "Automatización empresarial: qué procesos puede optimizar una PYME"
+seoTitle: "Automatización empresarial: qué procesos optimizar"
 slug: "automatizacion-empresarial-pyme"
 description: "Cómo identificar tareas repetitivas con retorno real, ordenar el proceso antes de automatizar y evitar proyectos frágiles que dependen de una sola persona."
 date: "2026-12-02"

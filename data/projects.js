@@ -18,7 +18,7 @@ export const projects = [
     title: "Envases La Merced",
     src: envasesLaMerced,
     alt: "Portada del sitio de Envases La Merced con botellas PET y su menú de navegación",
-    href: "https://envaseslamerced.com.mx",
+    href: "https://www.envaseslamerced.mx/",
   },
   {
     id: "experiencias-gadol",

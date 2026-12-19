@@ -86,7 +86,8 @@ export default function Hero() {
           <Image
             src="/bg.webp"
             alt="Cohete digital despegando sobre una red de datos azul"
-            fill
+            width={1344}
+            height={756}
             priority
             sizes="100vw"
             quality={90}
