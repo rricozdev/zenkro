@@ -9,14 +9,15 @@
     border-color 0.25s var(--ease-out);
 }
 
-.scrolled,
-.headerOpen {
+.scrolled {
   background: var(--cream);
   border-bottom-color: var(--ink-line);
 }
 
 .headerOpen {
   z-index: 130;
+  background: transparent;
+  border-bottom-color: transparent;
 }
 
 .inner {
