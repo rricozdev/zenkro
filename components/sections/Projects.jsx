@@ -10,7 +10,7 @@ export default function Projects() {
       <ProjectsCarousel
         title="Proyectos"
         eyebrow="Clientes"
-        description="Marcas que confían en Zenkro. Explora sus sitios para conocer cada proyecto."
+        description="Trabajamos con gimnasios, empaques, logística y eventos"
         items={projects}
       />
 
