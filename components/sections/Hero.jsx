@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Button from "@/components/ui/Button";
 import { gsap, useGSAP } from "@/components/animation/gsap";
 import ValueCards from "./ValueCards";
@@ -10,6 +10,24 @@ import styles from "./Hero.module.css";
 export default function Hero() {
   const sectionRef = useRef(null);
   const mediaRef = useRef(null);
+  const heroAlt = "Cohete digital despegando sobre una red de datos azul";
+  const commonImageProps = { alt: heroAlt, sizes: "100vw", quality: 90 };
+  const {
+    props: { srcSet: desktopSrcSet, ...desktopImageProps },
+  } = getImageProps({
+    ...commonImageProps,
+    src: "/bg-2.webp",
+    width: 1344,
+    height: 756,
+  });
+  const {
+    props: { srcSet: mobileSrcSet },
+  } = getImageProps({
+    ...commonImageProps,
+    src: "/bg-mobile.webp",
+    width: 756,
+    height: 1344,
+  });
 
   useGSAP(
     () => {
@@ -83,16 +101,23 @@ export default function Hero() {
     >
       <div className={styles.stage}>
         <div ref={mediaRef} className={styles.background} data-gsap-hidden>
-          <Image
-            src="/bg.webp"
-            alt="Cohete digital despegando sobre una red de datos azul"
-            width={1344}
-            height={756}
-            priority
-            sizes="100vw"
-            quality={90}
-            className={styles.image}
-          />
+          <picture>
+            <source
+              media="(max-width: 767px)"
+              srcSet={mobileSrcSet}
+              sizes="100vw"
+            />
+            <source
+              media="(min-width: 768px)"
+              srcSet={desktopSrcSet}
+              sizes="100vw"
+            />
+            <img
+              {...desktopImageProps}
+              alt={heroAlt}
+              className={styles.image}
+            />
+          </picture>
         </div>
 
         <div className={`container ${styles.grid}`}>

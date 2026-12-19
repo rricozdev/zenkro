@@ -13,35 +13,10 @@
 .top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   min-height: var(--nav-height);
   padding: var(--space-3) var(--gutter);
   border-bottom: 1px solid var(--ink-line);
-}
-
-.close {
-  --mask-hover-bg: var(--ink);
-
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--ink-line);
-  border-radius: var(--radius-button);
-  color: var(--ink);
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.close svg {
-  width: 20px;
-  height: 20px;
-}
-
-.close:hover,
-.close:focus-visible {
-  color: var(--cream);
 }
 
 .nav {

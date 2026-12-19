@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FiMenu } from "react-icons/fi";
 import { navLinks } from "@/data/site";
 import { LogoLink } from "@/components/brand/Logo";
 import Button from "@/components/ui/Button";
@@ -18,6 +17,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [isOpen, setIsOpen] = useState(false);
+  const [isMenuRendered, setIsMenuRendered] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState(
     isHome ? navLinks[0].href : "/blog"
@@ -25,6 +25,11 @@ export default function Navbar() {
   const menuButtonRef = useRef(null);
   const reduceMotion = useReducedMotion();
   const isSolid = isScrolled || !isHome;
+
+  const openMenu = useCallback(() => {
+    setIsMenuRendered(true);
+    setIsOpen(true);
+  }, []);
 
   const closeMenu = useCallback(() => setIsOpen(false), []);
 
@@ -62,7 +67,11 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`${styles.header} ${isSolid ? styles.scrolled : ""}`}>
+      <header
+        className={`${styles.header} ${isSolid ? styles.scrolled : ""} ${
+          isMenuRendered ? styles.headerOpen : ""
+        }`}
+      >
         <motion.div
           className={`container ${styles.inner}`}
           initial={reduceMotion ? false : { opacity: 0, y: -10 }}
@@ -107,13 +116,23 @@ export default function Navbar() {
           <button
             ref={menuButtonRef}
             type="button"
-            className={styles.menuButton}
-            aria-label="Abrir menú de navegación"
+            className={`${styles.menuButton} ${
+              isOpen ? styles.menuButtonOpen : ""
+            }`}
+            aria-label={
+              isOpen
+                ? "Cerrar menú de navegación"
+                : "Abrir menú de navegación"
+            }
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
-            onClick={() => setIsOpen(true)}
+            onClick={isOpen ? closeMenu : openMenu}
           >
-            <FiMenu aria-hidden="true" />
+            <span className={styles.menuIcon} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
           </button>
 
           <div className={styles.cta}>
@@ -128,7 +147,7 @@ export default function Navbar() {
         </motion.div>
       </header>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={() => setIsMenuRendered(false)}>
         {isOpen && (
           <MobileMenu
             key="mobile-menu"

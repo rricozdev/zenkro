@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { FiX } from "react-icons/fi";
 import { navLinks } from "@/data/site";
 import Logo from "@/components/brand/Logo";
 import SlotText from "@/components/ui/SlotText";
@@ -11,7 +10,6 @@ import styles from "./MobileMenu.module.css";
 
 export default function MobileMenu({ onClose, returnFocus, activeHref }) {
   const panelRef = useRef(null);
-  const closeRef = useRef(null);
   const restoreFocusRef = useRef(true);
   const reduceMotion = useReducedMotion();
 
@@ -23,14 +21,18 @@ export default function MobileMenu({ onClose, returnFocus, activeHref }) {
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
 
-    const getFocusable = () =>
-      Array.from(
+    const getFocusable = () => {
+      const panelFocusable = Array.from(
         panelRef.current?.querySelectorAll(
           'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
         ) || []
       );
+      const toggleButton = returnFocus?.current;
+      return toggleButton ? [...panelFocusable, toggleButton] : panelFocusable;
+    };
+
+    getFocusable()[0]?.focus();
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
@@ -76,24 +78,19 @@ export default function MobileMenu({ onClose, returnFocus, activeHref }) {
       role="dialog"
       aria-modal="true"
       aria-label="Menú de navegación"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: reduceMotion ? 0.01 : 0.25, ease: "easeOut" }}
+      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -18 }}
+      animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+      exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -18 }}
+      transition={
+        reduceMotion
+          ? { duration: 0.01 }
+          : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
+      }
     >
       <div className={styles.top}>
         <LandingLink href="/" aria-label="Zenkro, volver al inicio" onClick={handleNavigate}>
           <Logo />
         </LandingLink>
-        <button
-          ref={closeRef}
-          type="button"
-          className={`${styles.close} maskBtnReveal`}
-          onClick={onClose}
-          aria-label="Cerrar menú"
-        >
-          <FiX aria-hidden="true" />
-        </button>
       </div>
 
       <nav className={styles.nav} aria-label="Navegación móvil">
@@ -104,9 +101,10 @@ export default function MobileMenu({ onClose, returnFocus, activeHref }) {
               className={styles.item}
               initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
               transition={{
-                duration: 0.4,
-                delay: reduceMotion ? 0 : 0.06 + index * 0.045,
+                duration: reduceMotion ? 0.01 : 0.34,
+                delay: reduceMotion ? 0 : index * 0.04,
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
