@@ -10,7 +10,7 @@ export default function Projects() {
       <ProjectsCarousel
         title="Proyectos"
         eyebrow="Clientes"
-        description="Trabajamos con gimnasios, empaques, logística y eventos"
+        description="Webs a medida para negocios de envases, gimnasios, logística y eventos"
         items={projects}
       />
 

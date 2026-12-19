@@ -30,13 +30,6 @@ const testimonials = [
   },
 ];
 
-const stats = [
-  { label: "años", value: "10", suffix: "+" },
-  { label: "proyectos", value: "500", suffix: "+" },
-  { label: "satisfacción", value: "98", suffix: "%" },
-  { label: "clientes", value: "200", suffix: "+" },
-];
-
 export default function Testimonials() {
   const trackRef = useRef(null);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
@@ -136,18 +129,6 @@ export default function Testimonials() {
             Lo que dicen <span>nuestros clientes</span>
           </h2>
         </header>
-
-        <dl className={styles.stats} aria-label="Resultados de Zenkro">
-          {stats.map((stat) => (
-            <div key={stat.label} className={styles.stat}>
-              <dt className={styles.statLabel}>{stat.label}</dt>
-              <dd className={styles.statValue}>
-                {stat.value}
-                <span>{stat.suffix}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
 
         <div
           className={styles.viewport}
