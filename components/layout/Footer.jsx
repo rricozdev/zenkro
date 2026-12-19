@@ -73,6 +73,11 @@ export default function Footer() {
             <h3 className={styles.columnTitle}>Contacto</h3>
             <ul className={styles.links}>
               <li>
+                <a href="mailto:contacto@zenkro.com.co" className={styles.link}>
+                  contacto@zenkro.com.co
+                </a>
+              </li>
+              <li>
                 <Link href="#contacto" className={styles.link}>
                   Cuéntanos tu proyecto
                 </Link>
