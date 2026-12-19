@@ -19,11 +19,6 @@
   z-index: 130;
 }
 
-.headerOpen .brand {
-  opacity: 0;
-  pointer-events: none;
-}
-
 .inner {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

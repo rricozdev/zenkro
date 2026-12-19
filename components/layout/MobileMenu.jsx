@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { navLinks } from "@/data/site";
-import Logo from "@/components/brand/Logo";
 import SlotText from "@/components/ui/SlotText";
 import LandingLink from "./LandingLink";
 import styles from "./MobileMenu.module.css";
@@ -87,11 +86,7 @@ export default function MobileMenu({ onClose, returnFocus, activeHref }) {
           : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
       }
     >
-      <div className={styles.top}>
-        <LandingLink href="/" aria-label="Zenkro, volver al inicio" onClick={handleNavigate}>
-          <Logo />
-        </LandingLink>
-      </div>
+      <div className={styles.top} aria-hidden="true" />
 
       <nav className={styles.nav} aria-label="Navegación móvil">
         <ul>

@@ -79,7 +79,10 @@ export default function Navbar() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className={styles.brand}>
-            <LogoLink href={isHome ? "#inicio" : "/"} light={!isSolid} />
+            <LogoLink
+              href={isHome ? "#inicio" : "/"}
+              light={!isSolid && !isMenuRendered}
+            />
           </div>
 
           <nav className={styles.desktopNav} aria-label="Navegación principal">
