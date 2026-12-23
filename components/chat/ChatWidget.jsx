@@ -26,6 +26,17 @@ const INITIAL_MESSAGE = {
 
 const CONTEXT_MESSAGES = 12;
 
+function renderAssistantContent(content) {
+  const parts = content.split(/(\*\*[^*]+\*\*)/g);
+
+  return parts.map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return <strong key={index}>{part.slice(2, -2)}</strong>;
+    }
+    return part;
+  });
+}
+
 export default function ChatWidget({ defaultOpen = false }) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
@@ -458,7 +469,9 @@ export default function ChatWidget({ defaultOpen = false }) {
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
-                {message.content}
+                {message.role === "assistant"
+                  ? renderAssistantContent(message.content)
+                  : message.content}
               </motion.p>
             ))}
 
