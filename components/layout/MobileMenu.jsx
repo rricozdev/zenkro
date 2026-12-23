@@ -110,9 +110,9 @@ export default function MobileMenu({ onClose, returnFocus, activeHref }) {
                 }`}
                 aria-current={
                   activeHref === link.href
-                    ? link.href === "/blog"
-                      ? "page"
-                      : "location"
+                    ? link.href.startsWith("#")
+                      ? "location"
+                      : "page"
                     : undefined
                 }
                 onClick={handleNavigate}
