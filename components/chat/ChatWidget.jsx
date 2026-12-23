@@ -25,12 +25,13 @@ const INITIAL_MESSAGE = {
 
 const CONTEXT_MESSAGES = 12;
 
-export default function ChatWidget() {
-  const [isOpen, setIsOpen] = useState(false);
+export default function ChatWidget({ defaultOpen = false }) {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [consentGranted, setConsentGranted] = useState(false);
   const launcherRef = useRef(null);
   const inputRef = useRef(null);
   const logRef = useRef(null);
@@ -72,7 +73,7 @@ export default function ChatWidget() {
     launcherRef.current?.focus();
   };
 
-  const sendMessage = async (rawText) => {
+  const sendMessage = async (rawText, { consent = consentGranted } = {}) => {
     const text = rawText.trim();
     if (!text || isLoading) return;
 
@@ -100,6 +101,7 @@ export default function ChatWidget() {
           messages: history
             .slice(-CONTEXT_MESSAGES)
             .map(({ role, content }) => ({ role, content })),
+          consent,
         }),
       });
 
@@ -145,8 +147,15 @@ export default function ChatWidget() {
     setMessages([INITIAL_MESSAGE]);
     setInput("");
     setError("");
+    setConsentGranted(false);
     setIsLoading(false);
     inputRef.current?.focus();
+  };
+
+  const handleAuthorize = () => {
+    if (isLoading) return;
+    setConsentGranted(true);
+    sendMessage("Autorizo enviar mis datos", { consent: true });
   };
 
   const handleSubmit = (event) => {
@@ -267,6 +276,29 @@ export default function ChatWidget() {
               </a>
             </div>
           )}
+
+          <div className={styles.consentBar}>
+            {consentGranted ? (
+              <p className={styles.consentGranted}>Datos autorizados para envío.</p>
+            ) : (
+              <button
+                type="button"
+                className={styles.consentButton}
+                onClick={handleAuthorize}
+                disabled={isLoading}
+              >
+                Autorizo enviar mis datos
+              </button>
+            )}
+            <a
+              className={styles.consentLink}
+              href="/privacidad"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Política de datos
+            </a>
+          </div>
 
           <form className={styles.composer} onSubmit={handleSubmit}>
             <label className="visuallyHidden" htmlFor="zenkro-chat-input">

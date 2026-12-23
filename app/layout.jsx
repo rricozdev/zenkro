@@ -2,7 +2,7 @@ import "./globals.css";
 import { archivo, openSans } from "./fonts";
 import SmoothScroll from "@/components/animation/SmoothScroll";
 import HashScroll from "@/components/animation/HashScroll";
-import ChatWidget from "@/components/chat/ChatWidget";
+import ChatWidgetLoader from "@/components/chat/ChatWidgetLoader";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import { ToastProvider } from "@/components/ui/Toast";
 import { site } from "@/data/site";
@@ -91,7 +91,7 @@ export default function RootLayout({ children }) {
           <HashScroll />
           {children}
           <ScrollToTop />
-          <ChatWidget />
+          <ChatWidgetLoader />
         </ToastProvider>
       </body>
     </html>

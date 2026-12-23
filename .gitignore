@@ -6,6 +6,7 @@ build
 *.pem
 npm-debug.log*
 .env*
+.env.local
 !.env.example
 /docs/
 /AUDITORIA_SEO_IDENTIDAD_ZENKRO.md
