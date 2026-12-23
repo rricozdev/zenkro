@@ -62,6 +62,12 @@ export default function ChatWidget({ defaultOpen = false }) {
     };
   }, []);
 
+  useEffect(() => {
+    const handleOpen = () => setIsOpen(true);
+    window.addEventListener("zenkro:open-chat", handleOpen);
+    return () => window.removeEventListener("zenkro:open-chat", handleOpen);
+  }, []);
+
   // Lock page scroll while chat is open and restore position on close.
   useEffect(() => {
     if (!isOpen) return undefined;

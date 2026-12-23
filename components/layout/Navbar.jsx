@@ -88,9 +88,12 @@ export default function Navbar() {
           <nav className={styles.desktopNav} aria-label="Navegación principal">
             <ul className={styles.navList}>
               {navLinks.map((link) => {
+                const isRouteLink = !link.href.startsWith("#");
                 const isBlogLink = link.href === "/blog";
-                const isActive = isBlogLink
-                  ? pathname.startsWith("/blog")
+                const isActive = isRouteLink
+                  ? isBlogLink
+                    ? pathname.startsWith("/blog")
+                    : pathname === link.href
                   : isHome && activeHref === link.href;
 
                 return (
@@ -102,7 +105,7 @@ export default function Navbar() {
                       href={link.href}
                       aria-current={
                         isActive
-                          ? isBlogLink
+                          ? isRouteLink
                             ? "page"
                             : "location"
                           : undefined
@@ -156,7 +159,7 @@ export default function Navbar() {
             key="mobile-menu"
             onClose={closeMenu}
             returnFocus={menuButtonRef}
-            activeHref={isHome ? activeHref : "/blog"}
+            activeHref={activeHref}
           />
         )}
       </AnimatePresence>

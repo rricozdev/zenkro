@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { MessageSquareIcon } from "lucide-react";
 import styles from "./ChatWidget.module.css";
@@ -12,6 +12,12 @@ const ChatWidget = dynamic(() => import("./ChatWidget"), {
 
 export default function ChatWidgetLoader() {
   const [activated, setActivated] = useState(false);
+
+  useEffect(() => {
+    const handleOpen = () => setActivated(true);
+    window.addEventListener("zenkro:open-chat", handleOpen);
+    return () => window.removeEventListener("zenkro:open-chat", handleOpen);
+  }, []);
 
   if (activated) {
     return <ChatWidget defaultOpen />;
