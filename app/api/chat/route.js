@@ -314,12 +314,18 @@ async function executeTool(call, { consent }) {
   return { ok: false, error: "Herramienta no reconocida." };
 }
 
-async function callDeepSeek(apiKey, messages) {
+async function callDeepSeekStream(apiKey, messages, { signal, onContent }) {
+  const timeoutSignal = AbortSignal.timeout(25_000);
+  const combinedSignal = signal
+    ? AbortSignal.any([signal, timeoutSignal])
+    : timeoutSignal;
+
   const response = await fetch(DEEPSEEK_URL, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
+      Accept: "text/event-stream",
     },
     body: JSON.stringify({
       model: process.env.DEEPSEEK_MODEL || "deepseek-chat",
@@ -328,16 +334,101 @@ async function callDeepSeek(apiKey, messages) {
       tool_choice: "auto",
       temperature: 0.4,
       max_tokens: 500,
-      stream: false,
+      stream: true,
     }),
-    signal: AbortSignal.timeout(25_000),
+    signal: combinedSignal,
   });
 
-  if (!response.ok) {
+  if (!response.ok || !response.body) {
     throw new Error(`DeepSeek HTTP ${response.status}`);
   }
 
-  return response.json();
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let content = "";
+  let sawToolCalls = false;
+  const toolCalls = [];
+
+  const handleData = (rawData) => {
+    const data = rawData.trim();
+    if (!data || data === "[DONE]") return;
+
+    let parsed;
+    try {
+      parsed = JSON.parse(data);
+    } catch {
+      return;
+    }
+
+    if (parsed.error) {
+      throw new Error("DeepSeek stream error");
+    }
+
+    const delta = parsed?.choices?.[0]?.delta;
+    if (!delta) return;
+
+    if (Array.isArray(delta.tool_calls)) {
+      for (const callDelta of delta.tool_calls) {
+        sawToolCalls = true;
+        const index = callDelta.index ?? 0;
+        if (!toolCalls[index]) {
+          toolCalls[index] = {
+            id: "",
+            type: "function",
+            function: { name: "", arguments: "" },
+          };
+        }
+        const slot = toolCalls[index];
+        if (callDelta.id) slot.id = callDelta.id;
+        if (callDelta.type) slot.type = callDelta.type;
+        if (callDelta.function?.name) {
+          slot.function.name += callDelta.function.name;
+        }
+        if (callDelta.function?.arguments) {
+          slot.function.arguments += callDelta.function.arguments;
+        }
+      }
+    }
+
+    if (typeof delta.content === "string" && delta.content.length > 0) {
+      content += delta.content;
+      if (!sawToolCalls) onContent(delta.content);
+    }
+  };
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+
+      let newlineIndex = buffer.indexOf("\n");
+      while (newlineIndex !== -1) {
+        const line = buffer.slice(0, newlineIndex).replace(/\r$/, "");
+        buffer = buffer.slice(newlineIndex + 1);
+
+        if (line.startsWith("data:")) {
+          handleData(line.slice(5));
+        }
+
+        newlineIndex = buffer.indexOf("\n");
+      }
+    }
+
+    const tail = buffer.trim();
+    if (tail.startsWith("data:")) {
+      handleData(tail.slice(5));
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  return {
+    content,
+    toolCalls: toolCalls.filter(Boolean),
+  };
 }
 
 export async function POST(request) {
@@ -391,73 +482,119 @@ export async function POST(request) {
     ...messages,
   ];
 
-  try {
-    for (let iteration = 0; iteration < MAX_TOOL_ITERATIONS; iteration += 1) {
-      const data = await callDeepSeek(apiKey, conversation);
-      const assistantMessage = data?.choices?.[0]?.message;
+  const encoder = new TextEncoder();
 
-      if (!assistantMessage) {
-        return Response.json(
-          {
-            error:
-              "El asistente no devolvió una respuesta. Intenta de nuevo o escríbenos por WhatsApp.",
-            whatsapp: WHATSAPP_URL,
-          },
-          { status: 502 }
-        );
-      }
+  const stream = new ReadableStream({
+    async start(controller) {
+      let closed = false;
 
-      const toolCalls = assistantMessage.tool_calls;
+      const send = (event) => {
+        if (closed) return;
+        try {
+          controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
+        } catch {
+          closed = true;
+        }
+      };
 
-      if (!Array.isArray(toolCalls) || toolCalls.length === 0) {
-        const reply = assistantMessage.content?.trim();
+      const finish = (event) => {
+        if (event) send(event);
+        if (closed) return;
+        closed = true;
+        try {
+          controller.close();
+        } catch {
+          // Stream already closed by client cancellation.
+        }
+      };
 
-        if (!reply) {
-          return Response.json(
+      try {
+        for (
+          let iteration = 0;
+          iteration < MAX_TOOL_ITERATIONS;
+          iteration += 1
+        ) {
+          let emittedInTurn = false;
+          const { content, toolCalls } = await callDeepSeekStream(
+            apiKey,
+            conversation,
             {
-              error:
-                "El asistente no devolvió una respuesta. Intenta de nuevo o escríbenos por WhatsApp.",
-              whatsapp: WHATSAPP_URL,
-            },
-            { status: 502 }
+              signal: request.signal,
+              onContent: (delta) => {
+                emittedInTurn = true;
+                send({ type: "delta", content: delta });
+              },
+            }
           );
+
+          if (toolCalls.length > 0 && emittedInTurn) {
+            send({ type: "reset" });
+          }
+
+          if (toolCalls.length === 0) {
+            const reply = content.trim();
+
+            if (!reply) {
+              finish({
+                type: "error",
+                error:
+                  "El asistente no devolvió una respuesta. Intenta de nuevo o escríbenos por WhatsApp.",
+              });
+              return;
+            }
+
+            finish({ type: "done" });
+            return;
+          }
+
+          conversation.push({
+            role: "assistant",
+            content: content || null,
+            tool_calls: toolCalls,
+          });
+
+          for (const call of toolCalls) {
+            const result = await executeTool(call, { consent });
+            conversation.push({
+              role: "tool",
+              tool_call_id: call.id,
+              content: JSON.stringify(result),
+            });
+          }
         }
 
-        return Response.json({ reply });
-      }
+        finish({
+          type: "error",
+          error:
+            "El asistente no pudo completar la consulta. Intenta de nuevo o escríbenos por WhatsApp.",
+        });
+      } catch (error) {
+        if (request.signal?.aborted) {
+          finish();
+          return;
+        }
 
-      conversation.push(assistantMessage);
+        const timedOut =
+          error?.name === "TimeoutError" || error?.name === "AbortError";
 
-      for (const call of toolCalls) {
-        const result = await executeTool(call, { consent });
-        conversation.push({
-          role: "tool",
-          tool_call_id: call.id,
-          content: JSON.stringify(result),
+        finish({
+          type: "error",
+          error: timedOut
+            ? "El asistente tardó demasiado. Intenta de nuevo o escríbenos por WhatsApp."
+            : "No se pudo conectar con el asistente. Escríbenos por WhatsApp.",
         });
       }
-    }
+    },
+    cancel() {
+      // Client disconnected; request.signal aborts the upstream fetch.
+    },
+  });
 
-    return Response.json(
-      {
-        error:
-          "El asistente no pudo completar la consulta. Intenta de nuevo o escríbenos por WhatsApp.",
-        whatsapp: WHATSAPP_URL,
-      },
-      { status: 502 }
-    );
-  } catch (error) {
-    const timedOut =
-      error?.name === "TimeoutError" || error?.name === "AbortError";
-
-    return Response.json(
-      {
-        error: timedOut
-          ? "El asistente tardó demasiado. Intenta de nuevo o escríbenos por WhatsApp."
-          : "No se pudo conectar con el asistente. Escríbenos por WhatsApp.",
-        whatsapp: WHATSAPP_URL,
-      },
-      { status: timedOut ? 504 : 502 }
-    );
-  }
+  return new Response(stream, {
+    headers: {
+      "Content-Type": "application/x-ndjson; charset=utf-8",
+      "Cache-Control": "no-cache, no-transform",
+      "X-Accel-Buffering": "no",
+    },
+  });
 }

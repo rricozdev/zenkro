@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { FiX } from "react-icons/fi";
 import Button from "@/components/ui/Button";
+import { getLenis } from "@/components/animation/lenis";
 import { site } from "@/data/site";
 import styles from "./ChatWidget.module.css";
 
@@ -31,18 +32,77 @@ export default function ChatWidget({ defaultOpen = false }) {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [activeAssistantId, setActiveAssistantId] = useState(null);
   const [consentGranted, setConsentGranted] = useState(false);
   const launcherRef = useRef(null);
   const inputRef = useRef(null);
   const logRef = useRef(null);
   const abortRef = useRef(null);
+  const rafRef = useRef(0);
+  const shouldAutoScrollRef = useRef(true);
   const reduceMotion = useReducedMotion();
 
   const hasUserMessage = messages.some((message) => message.role === "user");
 
   useEffect(() => {
-    return () => abortRef.current?.abort();
+    return () => {
+      abortRef.current?.abort();
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
   }, []);
+
+  // Lock page scroll while chat is open and restore position on close.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const html = document.documentElement;
+    const lenis = getLenis();
+    const previous = {
+      bodyPosition: body.style.position,
+      bodyTop: body.style.top,
+      bodyLeft: body.style.left,
+      bodyRight: body.style.right,
+      bodyWidth: body.style.width,
+      bodyOverflow: body.style.overflow,
+      bodyOverscroll: body.style.overscrollBehavior,
+      htmlOverflow: html.style.overflow,
+      htmlOverscroll: html.style.overscrollBehavior,
+    };
+
+    shouldAutoScrollRef.current = true;
+    lenis?.stop();
+
+    html.style.overflow = "hidden";
+    html.style.overscrollBehavior = "none";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+    body.style.overscrollBehavior = "none";
+
+    return () => {
+      html.style.overflow = previous.htmlOverflow;
+      html.style.overscrollBehavior = previous.htmlOverscroll;
+      body.style.position = previous.bodyPosition;
+      body.style.top = previous.bodyTop;
+      body.style.left = previous.bodyLeft;
+      body.style.right = previous.bodyRight;
+      body.style.width = previous.bodyWidth;
+      body.style.overflow = previous.bodyOverflow;
+      body.style.overscrollBehavior = previous.bodyOverscroll;
+
+      window.scrollTo({ top: scrollY, left: 0, behavior: "instant" });
+
+      if (lenis) {
+        lenis.start();
+        lenis.scrollTo(scrollY, { immediate: true, force: true });
+      }
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -65,12 +125,22 @@ export default function ChatWidget({ defaultOpen = false }) {
 
   useEffect(() => {
     if (!isOpen || !logRef.current) return;
+    if (!shouldAutoScrollRef.current) return;
     logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [isOpen, messages, isLoading, error]);
 
   const closeChat = () => {
     setIsOpen(false);
     launcherRef.current?.focus();
+  };
+
+  const handleLogScroll = () => {
+    const element = logRef.current;
+    if (!element) return;
+
+    const distanceFromBottom =
+      element.scrollHeight - element.scrollTop - element.clientHeight;
+    shouldAutoScrollRef.current = distanceFromBottom < 48;
   };
 
   const sendMessage = async (rawText, { consent = consentGranted } = {}) => {
@@ -84,13 +154,82 @@ export default function ChatWidget({ defaultOpen = false }) {
     };
     const history = [...messages, userMessage];
 
+    shouldAutoScrollRef.current = true;
     setMessages(history);
     setInput("");
     setError("");
+    setActiveAssistantId(null);
     setIsLoading(true);
 
     const controller = new AbortController();
     abortRef.current = controller;
+
+    const assistantId = `assistant-${Date.now()}`;
+    let assistantText = "";
+    let pendingDelta = "";
+    let rafId = 0;
+
+    const flushPending = () => {
+      rafId = 0;
+      rafRef.current = 0;
+      if (!pendingDelta || abortRef.current !== controller) return;
+
+      const chunk = pendingDelta;
+      pendingDelta = "";
+      assistantText += chunk;
+
+      setMessages((current) => {
+        const exists = current.some((message) => message.id === assistantId);
+        if (exists) {
+          return current.map((message) =>
+            message.id === assistantId
+              ? { ...message, content: message.content + chunk }
+              : message
+          );
+        }
+        return [
+          ...current,
+          { id: assistantId, role: "assistant", content: assistantText },
+        ];
+      });
+    };
+
+    const scheduleDelta = (delta) => {
+      if (abortRef.current !== controller) return;
+      setActiveAssistantId((current) => current || assistantId);
+      pendingDelta += delta;
+      if (!rafId) {
+        rafId = requestAnimationFrame(flushPending);
+      }
+    };
+
+    const handleEvent = (event) => {
+      if (!event || typeof event !== "object") return;
+      if (event.type === "delta" && typeof event.content === "string") {
+        scheduleDelta(event.content);
+        return;
+      }
+      if (event.type === "reset") {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+          rafRef.current = 0;
+        }
+        pendingDelta = "";
+        assistantText = "";
+        setActiveAssistantId(null);
+        setMessages((current) =>
+          current.filter((message) => message.id !== assistantId)
+        );
+        return;
+      }
+      if (event.type === "error") {
+        throw new Error(
+          event.error ||
+            "No se pudo obtener respuesta. Escríbenos por WhatsApp."
+        );
+      }
+    };
 
     try {
       const response = await fetch("/api/chat", {
@@ -105,37 +244,100 @@ export default function ChatWidget({ defaultOpen = false }) {
         }),
       });
 
-      let data = {};
-      try {
-        data = await response.json();
-      } catch {
-        data = {};
-      }
-
       if (!response.ok) {
+        let data = {};
+        try {
+          data = await response.json();
+        } catch {
+          data = {};
+        }
         throw new Error(
           data.error || "No se pudo obtener respuesta del asistente."
         );
       }
 
-      setMessages((current) => [
-        ...current,
-        {
-          id: `assistant-${Date.now()}`,
-          role: "assistant",
-          content: data.reply,
-        },
-      ]);
+      const contentType = response.headers.get("content-type") || "";
+
+      if (contentType.includes("application/json")) {
+        let data = {};
+        try {
+          data = await response.json();
+        } catch {
+          data = {};
+        }
+        if (data.error) throw new Error(data.error);
+        if (typeof data.reply === "string" && data.reply) {
+          scheduleDelta(data.reply);
+        }
+      } else if (response.body) {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let streamFinished = false;
+
+        while (!streamFinished) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+
+          let newlineIndex = buffer.indexOf("\n");
+          while (newlineIndex !== -1) {
+            const line = buffer.slice(0, newlineIndex).trim();
+            buffer = buffer.slice(newlineIndex + 1);
+            newlineIndex = buffer.indexOf("\n");
+            if (!line) continue;
+
+            let event;
+            try {
+              event = JSON.parse(line);
+            } catch {
+              continue;
+            }
+            handleEvent(event);
+            if (event.type === "done") streamFinished = true;
+          }
+        }
+
+        const tail = buffer.trim();
+        if (tail) {
+          try {
+            handleEvent(JSON.parse(tail));
+          } catch {
+            // Ignore truncated trailing data.
+          }
+        }
+      }
+
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        rafRef.current = 0;
+      }
+      flushPending();
     } catch (requestError) {
       if (requestError.name === "AbortError") return;
 
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        rafRef.current = 0;
+      }
+      flushPending();
       setError(
         requestError.message ||
           "No se pudo obtener respuesta. Escríbenos por WhatsApp."
       );
     } finally {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        rafRef.current = 0;
+      }
       if (abortRef.current === controller) {
+        pendingDelta = "";
         abortRef.current = null;
+        setActiveAssistantId(null);
         setIsLoading(false);
       }
     }
@@ -144,6 +346,11 @@ export default function ChatWidget({ defaultOpen = false }) {
   const resetConversation = () => {
     abortRef.current?.abort();
     abortRef.current = null;
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
+    setActiveAssistantId(null);
     setMessages([INITIAL_MESSAGE]);
     setInput("");
     setError("");
@@ -231,6 +438,8 @@ export default function ChatWidget({ defaultOpen = false }) {
             role="log"
             aria-live="polite"
             aria-label="Conversación"
+            data-lenis-prevent
+            onScroll={handleLogScroll}
           >
             {messages.map((message) => (
               <motion.p

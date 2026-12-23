@@ -55,6 +55,7 @@
 
 .header {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
@@ -130,6 +131,9 @@
   padding: var(--space-4);
   overflow-y: auto;
   overscroll-behavior: contain;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 .message {
@@ -193,6 +197,7 @@
 
 .error {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-3);
@@ -212,6 +217,7 @@
 
 .consentBar {
   display: flex;
+  flex: none;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-3);
@@ -262,6 +268,7 @@
 
 .composer {
   display: flex;
+  flex: none;
   align-items: flex-end;
   gap: var(--space-2);
   padding: var(--space-2-5) var(--space-3);
@@ -308,6 +315,7 @@
 }
 
 .whatsappLink {
+  flex: none;
   padding: 0 var(--space-3) var(--space-2-5);
   background: var(--cream);
   color: var(--sky-deep);
