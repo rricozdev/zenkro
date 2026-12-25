@@ -1,4 +1,5 @@
 import "./globals.css";
+import Script from "next/script";
 import { archivo, openSans } from "./fonts";
 import SmoothScroll from "@/components/animation/SmoothScroll";
 import HashScroll from "@/components/animation/HashScroll";
@@ -78,6 +79,25 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <body>
+        <Script id="google-tag-manager-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        <Script
+          id="google-tag-manager"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-P5T3QW7W"
+          strategy="afterInteractive"
+          async
+        />
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-P5T3QW7W"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <script
           dangerouslySetInnerHTML={{
             __html: "document.documentElement.classList.add('js');",
