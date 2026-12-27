@@ -1,0 +1,70 @@
+.main {
+  padding-top: var(--nav-height);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.section {
+  padding: clamp(36px, 4.4vw, 68px) 0 var(--section-space);
+  overflow-x: clip;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 600;
+  font-stretch: 86%;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 56ch;
+  font-size: var(--text-lead);
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.railWrap {
+  margin-top: clamp(36px, 4.4vw, 64px);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-8);
+  margin-top: clamp(36px, 4.4vw, 64px);
+  padding-top: clamp(28px, 3vw, 40px);
+  border-top: 1px solid var(--ink-line);
+}
+
+.ctaTitle {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 600;
+  font-stretch: 90%;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.ctaText {
+  margin-top: var(--space-2);
+  font-size: var(--text-base);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .head {
+    gap: var(--space-3);
+  }
+}

@@ -1,0 +1,259 @@
+.root {
+  min-width: 0;
+}
+
+.rail {
+  position: relative;
+  display: flex;
+  gap: clamp(16px, 1.8vw, 22px);
+  margin-right: calc(50% - 50vw);
+  padding: 6px calc(50vw - 50%) 24px 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.dragging a {
+  pointer-events: none;
+}
+
+.slide {
+  flex: none;
+  width: min(84vw, 25rem);
+  scroll-snap-align: start;
+}
+
+.card {
+  display: block;
+  color: inherit;
+  outline: none;
+}
+
+.card:focus-visible .window {
+  outline: 2px solid var(--sky-deep);
+  outline-offset: 4px;
+}
+
+.window {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 16px;
+  background: var(--ink);
+  box-shadow: 0 18px 40px -28px color-mix(in srgb, var(--ink) 60%, transparent);
+  transition:
+    transform 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+.card:hover .window,
+.card:focus-visible .window {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -25px color-mix(in srgb, var(--ink) 62%, transparent);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--cream-line);
+  background: var(--ink-2);
+}
+
+.dots {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--amber);
+}
+
+.dots span:nth-child(2) {
+  opacity: 0.6;
+}
+
+.dots span:nth-child(3) {
+  opacity: 0.3;
+}
+
+.url {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cream) 9%, transparent);
+  color: color-mix(in srgb, var(--cream) 62%, transparent);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 10 / 7;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.image {
+  object-fit: cover;
+  object-position: 50% 0%;
+  transition: object-position 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover .image,
+.card:focus-visible .image {
+  object-position: 50% 100%;
+  transition-duration: var(--scroll-time, 5s);
+  transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.meta {
+  padding: 20px 4px 0;
+}
+
+.category {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sky-deep);
+}
+
+.cardTitle {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.cardText {
+  margin-top: 8px;
+  font-size: var(--text-base);
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sky-deep);
+  transition: color 0.2s var(--ease-out);
+}
+
+.card:hover .cardLink {
+  color: var(--ink);
+}
+
+.cardLink svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.card:hover .cardLink svg {
+  transform: translateX(2px);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 4px;
+}
+
+.progress {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ink-line);
+}
+
+.progress span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--sky-deep), var(--amber));
+  transition: width 0.15s linear;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.controlButton {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  transition:
+    border-color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    opacity 0.2s var(--ease-out);
+}
+
+.controlButton:hover:not(:disabled) {
+  border-color: var(--sky-deep);
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.controlButton:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.controlButton svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window,
+  .image,
+  .progress span,
+  .cardLink svg {
+    transition: none;
+  }
+
+  .card:hover .image,
+  .card:focus-visible .image {
+    object-position: 50% 0%;
+  }
+}

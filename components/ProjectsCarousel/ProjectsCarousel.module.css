@@ -10,7 +10,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(260px, 400px);
   gap: var(--space-4) clamp(24px, 5vw, 72px);
   align-items: end;
-  margin-bottom: clamp(28px, 3.4vw, 44px);
+  margin-bottom: clamp(10px, 1.2vw, 16px);
 }
 
 .headerCentered {

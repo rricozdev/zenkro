@@ -1,15 +1,9 @@
 .section {
-  padding: clamp(56px, 6vw, 88px) 0 var(--section-space);
+  padding: clamp(28px, 3.2vw, 44px) 0 clamp(32px, 3.6vw, 52px);
   background: var(--ink);
   color: var(--cream);
 }
 
 .section :focus-visible {
   outline-color: var(--amber);
-}
-
-.more {
-  display: flex;
-  justify-content: flex-start;
-  margin-top: clamp(36px, 4vw, 52px);
 }

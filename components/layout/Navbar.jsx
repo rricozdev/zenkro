@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { navLinks } from "@/data/site";
 import { LogoLink } from "@/components/brand/Logo";
-import Button from "@/components/ui/Button";
 import SlotText from "@/components/ui/SlotText";
 import LandingLink from "./LandingLink";
 import MobileMenu from "./MobileMenu";
@@ -141,15 +140,6 @@ export default function Navbar() {
             </span>
           </button>
 
-          <div className={styles.cta}>
-            <Button
-              href="#contacto"
-              variant={isSolid ? "dark" : "amber"}
-              className={styles.navCta}
-            >
-              Hablemos
-            </Button>
-          </div>
         </motion.div>
       </header>
 

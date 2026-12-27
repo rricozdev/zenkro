@@ -40,9 +40,9 @@ export default function Home() {
       <Navbar />
       <main id="contenido" tabIndex={-1}>
         <Hero />
-        <StudioBand />
-        <Services />
         <Projects />
+        <Services />
+        <StudioBand />
         <Contact />
       </main>
       <Footer />

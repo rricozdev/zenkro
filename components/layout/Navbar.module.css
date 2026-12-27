@@ -88,17 +88,6 @@
   justify-self: start;
 }
 
-.cta {
-  grid-column: 3;
-  justify-self: end;
-}
-
-.navCta {
-  min-height: 42px;
-  padding: 0 var(--space-5);
-  font-size: var(--text-sm);
-}
-
 .menuButton {
   display: none;
   grid-column: 3;
@@ -170,8 +159,7 @@
 }
 
 @media (max-width: 960px) {
-  .desktopNav,
-  .cta {
+  .desktopNav {
     display: none;
   }
 

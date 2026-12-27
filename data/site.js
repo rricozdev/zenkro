@@ -9,10 +9,10 @@ export const navLinks = [
   { label: "Estudio", href: "#estudio" },
   { label: "Nosotros", href: "/nosotros" },
   { label: "Servicios", href: "#servicios" },
+  { label: "Proyectos", href: "/proyectos" },
   { label: "Automatización", href: "/automatizacion" },
-  { label: "Proyectos", href: "#proyectos" },
-  { label: "Contacto", href: "#contacto" },
   { label: "Blog", href: "/blog" },
+  { label: "Contacto", href: "#contacto" },
 ];
 
 export const values = [
