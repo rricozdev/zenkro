@@ -20,7 +20,7 @@ export default function Navbar() {
   const [isMenuRendered, setIsMenuRendered] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState(
-    isHome ? navLinks[0].href : "/blog"
+    isHome ? "#inicio" : "/blog"
   );
   const menuButtonRef = useRef(null);
   const reduceMotion = useReducedMotion();
@@ -43,7 +43,7 @@ export default function Navbar() {
       setIsScrolled(window.scrollY > 12);
 
       const marker = window.innerHeight * 0.35;
-      let current = navLinks[0].href;
+      let current = "#inicio";
 
       landingLinks.forEach((link) => {
         const section = document.querySelector(link.href);

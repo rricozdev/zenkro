@@ -8,7 +8,7 @@ export default function Projects() {
   return (
     <section className={styles.section} id="proyectos" aria-label="Proyectos">
       <ProjectsCarousel
-        description="Webs para negocios que venden: gimnasios, envases, logística y eventos"
+        description="Empresas que han confiado en Zenkro"
         items={projects}
       />
 

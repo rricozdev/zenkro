@@ -15,13 +15,14 @@ import {
 } from "@/lib/schema";
 import styles from "./BlogIndex.module.css";
 
-const title = "Blog de Zenkro — Ingeniería de software, IA y tecnología";
+const title = "Blog de Zenkro | Ingeniería de software, IA y tecnología";
 const description =
   "Artículos sobre ingeniería de software, inteligencia artificial y transformación digital, con criterio técnico y orientación práctica para empresas.";
 const ogImage = {
-  url: "/bg.webp",
-  width: 1672,
-  height: 941,
+  url: "/og.webp",
+  width: 1200,
+  height: 630,
+  type: "image/webp",
   alt: "Blog de Zenkro",
 };
 

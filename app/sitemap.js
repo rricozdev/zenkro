@@ -19,6 +19,11 @@ export default function sitemap() {
       priority: 1,
     },
     {
+      url: `${site.url}/nosotros`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${site.url}/automatizacion`,
       changeFrequency: "monthly",
       priority: 0.8,

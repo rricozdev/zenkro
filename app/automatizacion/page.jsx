@@ -14,13 +14,14 @@ import { site } from "@/data/site";
 import FaqAccordion from "./FaqAccordion";
 import styles from "./Automatizacion.module.css";
 
-const title = "IA y automatización para pymes — Zenkro";
+const title = "IA y automatización para pymes | Zenkro";
 const description =
   "Asesores con IA en tu web y automatización de tareas repetitivas para pymes. Diagnóstico, prototipo, implementación y soporte.";
 const ogImage = {
-  url: "/bg.webp",
-  width: 1672,
-  height: 941,
+  url: "/og.webp",
+  width: 1200,
+  height: 630,
+  type: "image/webp",
   alt: "Zenkro — IA y automatización para pymes",
 };
 

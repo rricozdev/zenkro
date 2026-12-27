@@ -35,19 +35,13 @@ export async function generateMetadata({ params }) {
 
   const articleUrl = `/blog/${post.slug}`;
   const title = `${post.seoTitle || post.title} | Zenkro`;
-  const ogImage = post.coverImage
-    ? {
-        url: post.coverImage,
-        width: 1600,
-        height: 900,
-        alt: post.coverImageAlt,
-      }
-    : {
-        url: "/bg.webp",
-        width: 1672,
-        height: 941,
-        alt: "Zenkro",
-      };
+  const ogImage = {
+    url: "/og.webp",
+    width: 1200,
+    height: 630,
+    type: "image/webp",
+    alt: "Zenkro — Diseño y desarrollo web a medida",
+  };
 
   return {
     title,
@@ -86,9 +80,7 @@ function buildStructuredData(post) {
   const siteUrl = site.url;
   const articleUrl = `${siteUrl}/blog/${post.slug}`;
   const blogUrl = `${siteUrl}/blog`;
-  const imageUrl = post.coverImage
-    ? `${siteUrl}${post.coverImage}`
-    : `${siteUrl}/bg.webp`;
+  const imageUrl = `${siteUrl}/og.webp`;
 
   const article = {
     "@type": "BlogPosting",

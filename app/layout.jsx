@@ -9,13 +9,14 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { site } from "@/data/site";
 
 const siteUrl = site.url;
-const title = "Zenkro — Diseño y desarrollo web a medida";
+const title = "Zenkro | Diseño y desarrollo web a medida";
 const description =
   "Estudio de diseño y desarrollo web. Creamos sitios a medida, tiendas online e identidades digitales que convierten visitas en clientes.";
 const ogImage = {
-  url: "/bg.webp",
-  width: 1672,
-  height: 941,
+  url: "/og.webp",
+  width: 1200,
+  height: 630,
+  type: "image/webp",
   alt: "Zenkro — Diseño y desarrollo web",
 };
 
@@ -52,15 +53,15 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon_16.ico", sizes: "16x16", type: "image/x-icon" },
-      { url: "/icon_24.ico", sizes: "24x24", type: "image/x-icon" },
-      { url: "/icon_32.ico", sizes: "32x32", type: "image/x-icon" },
-      { url: "/icon_48.ico", sizes: "48x48", type: "image/x-icon" },
-      { url: "/icon_64.ico", sizes: "64x64", type: "image/x-icon" },
-      { url: "/icon_128.ico", sizes: "128x128", type: "image/x-icon" },
-      { url: "/icon_256.ico", sizes: "256x256", type: "image/x-icon" },
+      { url: "/ico/logo-ico/icon_16.ico", sizes: "16x16", type: "image/x-icon" },
+      { url: "/ico/logo-ico/icon_24.ico", sizes: "24x24", type: "image/x-icon" },
+      { url: "/ico/logo-ico/icon_32.ico", sizes: "32x32", type: "image/x-icon" },
+      { url: "/ico/logo-ico/icon_48.ico", sizes: "48x48", type: "image/x-icon" },
+      { url: "/ico/logo-ico/icon_64.ico", sizes: "64x64", type: "image/x-icon" },
+      { url: "/ico/logo-ico/icon_128.ico", sizes: "128x128", type: "image/x-icon" },
+      { url: "/ico/logo-ico/icon_256.ico", sizes: "256x256", type: "image/x-icon" },
     ],
-    shortcut: "/icon_32.ico",
+    shortcut: "/ico/logo-ico/icon_32.ico",
   },
 };
 

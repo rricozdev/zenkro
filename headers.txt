@@ -1,0 +1,18 @@
+HTTP/2 200 
+date: Tue, 22 Dec 2026 22:37:24 GMT
+content-type: application/xml
+cache-control: public, max-age=0, must-revalidate
+strict-transport-security: max-age=31536000; includeSubDomains
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+content-security-policy: default-src 'self'; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https://api.deepseek.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+referrer-policy: strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: SAMEORIGIN
+x-nextjs-cache: MISS
+x-opennext: 1
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=9MRSRUHgeQSlRMNrUASNLfWbINzuemkObmpygyfSm%2BNkpWdTp%2FzWxz7PrEqhLgtavN871XXDJz09J9NsmW%2Bi9VmHqdKgih4zeYqu4KK0SEDEnDzpnJAvz3TieRMUxmoW"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a6e29c65cff0b3da-MIA
+alt-svc: h3=":443"; ma=86400
+

@@ -1,0 +1,5 @@
+.main {
+  padding-top: var(--nav-height);
+  background: var(--cream);
+  color: var(--ink);
+}

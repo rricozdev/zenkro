@@ -3,7 +3,7 @@ import Logo from "@/components/brand/Logo";
 import styles from "./not-found.module.css";
 
 export const metadata = {
-  title: "Página no encontrada — Zenkro",
+  title: "Página no encontrada | Zenkro",
   description: "La página que buscas no existe o ha cambiado de dirección.",
 };
 
