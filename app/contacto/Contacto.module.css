@@ -20,9 +20,9 @@
 .process { grid-area: process; padding-bottom: var(--pad); }
 
 .title {
-  max-width: 10ch;
+  max-width: 12ch;
   font-family: var(--font-display);
-  font-size: clamp(44px, 6vw, 88px);
+  font-size: clamp(30px, 3.4vw, 48px);
   font-weight: 600;
   font-stretch: 82%;
   line-height: 0.94;
