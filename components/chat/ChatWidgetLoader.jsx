@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { MessageSquareIcon } from "lucide-react";
+import WhatsAppFloatButton from "./WhatsAppFloatButton";
 import styles from "./ChatWidget.module.css";
 
 const ChatWidget = dynamic(() => import("./ChatWidget"), {
@@ -25,6 +26,7 @@ export default function ChatWidgetLoader() {
 
   return (
     <div className={styles.root}>
+      <WhatsAppFloatButton />
       <button
         type="button"
         className={`${styles.launcher} maskBtnReveal`}

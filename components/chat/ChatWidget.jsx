@@ -11,6 +11,7 @@ import { FiX } from "react-icons/fi";
 import Button from "@/components/ui/Button";
 import { getLenis } from "@/components/animation/lenis";
 import { site } from "@/data/site";
+import WhatsAppFloatButton from "./WhatsAppFloatButton";
 import styles from "./ChatWidget.module.css";
 
 const WHATSAPP_URL = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
@@ -566,6 +567,8 @@ export default function ChatWidget({ defaultOpen = false }) {
           </motion.section>
         )}
       </AnimatePresence>
+
+      {!isOpen && <WhatsAppFloatButton />}
 
       <button
         ref={launcherRef}
