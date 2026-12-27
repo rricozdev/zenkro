@@ -53,9 +53,9 @@
 
 .description {
   padding-bottom: var(--space-1);
-  font-size: var(--text-base);
+  font-size: var(--text-xs);
   line-height: 1.62;
-  color: var(--cream-soft);
+  color: color-mix(in srgb, var(--cream) 64%, var(--ink));
 }
 
 .viewport {
