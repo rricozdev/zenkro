@@ -44,12 +44,22 @@ export default function Navbar() {
       const marker = window.innerHeight * 0.35;
       let current = "#inicio";
 
-      landingLinks.forEach((link) => {
-        const section = document.querySelector(link.href);
-        if (section && section.getBoundingClientRect().top <= marker) {
-          current = link.href;
-        }
-      });
+      landingLinks
+        .map((link) => ({
+          link,
+          section: document.querySelector(link.href),
+        }))
+        .filter(({ section }) => section)
+        .sort(
+          (a, b) =>
+            a.section.getBoundingClientRect().top -
+            b.section.getBoundingClientRect().top
+        )
+        .forEach(({ link, section }) => {
+          if (section.getBoundingClientRect().top <= marker) {
+            current = link.href;
+          }
+        });
 
       setActiveHref(current);
     };
