@@ -90,7 +90,7 @@ export default function Navbar() {
           <div className={styles.brand}>
             <LogoLink
               href={isHome ? "#inicio" : "/"}
-              light={!isSolid && !isMenuRendered}
+              light={!isMenuRendered}
             />
           </div>
 

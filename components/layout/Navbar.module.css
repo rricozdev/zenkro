@@ -10,8 +10,8 @@
 }
 
 .scrolled {
-  background: var(--cream);
-  border-bottom-color: var(--ink-line);
+  background: var(--ink);
+  border-bottom-color: var(--cream-line);
 }
 
 .headerOpen {
@@ -47,39 +47,23 @@
   font-size: var(--text-sm);
   font-weight: 600;
   line-height: 1.2;
-  color: var(--ink);
-  --slot-color: var(--sky-deep);
-  --slot-flash: var(--amber);
+  color: var(--cream);
+  --slot-color: var(--amber);
+  --slot-flash: var(--sky-soft);
   transition: color var(--duration) var(--ease-out);
 }
 
 .navLink:hover,
 .navLink:focus-visible,
 .navLinkActive {
-  color: var(--sky-deep);
-}
-
-.header:not(.scrolled) .navLink,
-.header:not(.scrolled) .menuButton {
-  color: var(--cream);
+  color: var(--amber);
 }
 
 .header.headerOpen .menuButton {
   color: var(--ink);
 }
 
-.header:not(.scrolled) .navLink {
-  --slot-color: var(--amber);
-  --slot-flash: var(--sky-soft);
-}
-
-.header:not(.scrolled) .navLink:hover,
-.header:not(.scrolled) .navLink:focus-visible,
-.header:not(.scrolled) .navLinkActive {
-  color: var(--amber);
-}
-
-.header:not(.scrolled) :focus-visible {
+.header :focus-visible {
   outline-color: var(--amber);
 }
 
@@ -97,7 +81,7 @@
   width: 42px;
   height: 42px;
   margin-right: -var(--space-2-5);
-  color: var(--ink);
+  color: var(--cream);
 }
 
 .menuIcon {
@@ -148,7 +132,7 @@
 }
 
 .menuButton:focus-visible {
-  outline: 2px solid var(--sky-deep);
+  outline: 2px solid var(--amber);
   outline-offset: 3px;
 }
 

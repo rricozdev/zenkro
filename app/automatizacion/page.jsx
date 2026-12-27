@@ -152,7 +152,11 @@ export default function AutomatizacionPage() {
                   para atender mejor sin sumar complejidad.
                 </p>
                 <div className={styles.heroActions}>
-                  <Button href="/#contacto" variant="amber">
+                  <Button
+                    href="/#contacto"
+                    variant="amber"
+                    className={styles.heroButton}
+                  >
                     Cuéntanos tu caso
                   </Button>
                 </div>

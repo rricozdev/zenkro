@@ -80,6 +80,11 @@
   margin-top: var(--space-7);
 }
 
+.heroActions .heroButton {
+  --btn-hover: var(--ink);
+  --btn-hover-color: var(--cream);
+}
+
 .section {
   padding: clamp(56px, 7vw, 96px) 0;
 }
