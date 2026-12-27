@@ -459,8 +459,8 @@ export default function Services() {
 
           <div className={styles.closing}>
             <p className={styles.closingText}>
-              Nos ocupamos del diseño, del desarrollo y de todo lo que hay
-              entre medias para que tú puedas ocuparte de tu negocio.
+              NOS OCUPAMOS DEL DISEÑO, DEL DESARROLLO Y DE TODO LO QUE HAY
+              ENTRE MEDIAS PARA QUE TÚ PUEDAS OCUPARTE DE TU NEGOCIO.
             </p>
           </div>
         </Reveal>
@@ -499,8 +499,8 @@ export default function Services() {
           })}
           <Reveal className={styles.mobileClosing} distance={10}>
             <p className={styles.closingText}>
-              Nos ocupamos del diseño, del desarrollo y de todo lo que hay
-              entre medias para que tú puedas ocuparte de tu negocio.
+              NOS OCUPAMOS DEL DISEÑO, DEL DESARROLLO Y DE TODO LO QUE HAY
+              ENTRE MEDIAS PARA QUE TÚ PUEDAS OCUPARTE DE TU NEGOCIO.
             </p>
           </Reveal>
         </div>

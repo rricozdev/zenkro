@@ -100,13 +100,10 @@
 .formArea::before {
   content: "";
   position: absolute;
-  right: -32px;
-  bottom: -32px;
+  inset: 0;
   z-index: -1;
-  width: min(58%, 520px);
-  aspect-ratio: 1248 / 831;
-  background: url("/bg-contacto.webp") center / contain no-repeat;
-  opacity: 0.18;
+  background: url("/bg-contacto.webp") center / cover no-repeat;
+  opacity: 0.24;
   pointer-events: none;
 }
 

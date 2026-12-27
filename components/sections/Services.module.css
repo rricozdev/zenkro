@@ -306,9 +306,9 @@
 .closingText {
   max-width: 52ch;
   margin-inline: auto;
-  font-size: var(--text-lead);
+  font-size: var(--text-xs);
   line-height: 1.62;
-  color: var(--ink-soft);
+  color: color-mix(in srgb, var(--cream) 64%, var(--ink));
 }
 
 .mobileList {
