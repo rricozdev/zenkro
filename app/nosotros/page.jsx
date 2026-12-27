@@ -3,15 +3,15 @@ import Footer from "@/components/layout/Footer";
 import About from "@/components/sections/About";
 import styles from "./Nosotros.module.css";
 
-const title = "Quiénes somos | Zenkro";
+const title = "Nosotros | Zenkro";
 const description =
-  "Zenkro es un estudio de software creado por el Ing. Ricardo Rico para diseñar y desarrollar soluciones digitales a medida para empresas y emprendedores.";
+  "Zenkro es un estudio independiente de diseño y desarrollo de software con base en Colombia. Conoce nuestra filosofía, metodología y capacidades técnicas.";
 const ogImage = {
   url: "/og.webp",
   width: 1200,
   height: 630,
   type: "image/webp",
-  alt: "Zenkro — Quiénes somos",
+  alt: "Nosotros — Zenkro, estudio de software en Colombia",
 };
 
 export const metadata = {

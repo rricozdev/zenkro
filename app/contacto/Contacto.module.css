@@ -1,0 +1,139 @@
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "intro form" "process form";
+  padding-top: var(--nav-height);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.intro,
+.process {
+  --pad: clamp(24px, 5vw, 80px);
+  background: var(--ink-2);
+  color: var(--cream);
+  padding-inline: var(--pad);
+}
+
+.intro { grid-area: intro; padding-block: var(--pad) 48px; }
+.process { grid-area: process; padding-bottom: var(--pad); }
+
+.title {
+  max-width: 10ch;
+  font-family: var(--font-display);
+  font-size: clamp(44px, 6vw, 88px);
+  font-weight: 600;
+  font-stretch: 82%;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: var(--cream);
+}
+
+.lead {
+  max-width: 38ch;
+  margin-top: var(--space-6);
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--cream) 72%, var(--ink));
+}
+
+.processTitle {
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--cream-line);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.steps { margin-top: var(--space-6); counter-reset: step; }
+
+.step {
+  position: relative;
+  padding: 0 0 var(--space-6) 48px;
+  counter-increment: step;
+}
+
+.step::before {
+  content: counter(step);
+  position: absolute;
+  top: -2px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--amber);
+  border-radius: 50%;
+  font-size: var(--text-xs);
+  color: var(--amber);
+}
+
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 2px;
+  left: 14px;
+  width: 1px;
+  background: var(--cream-line);
+}
+
+.step h3 { font-size: var(--text-base); font-weight: 700; }
+
+.step p {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--cream) 66%, var(--ink));
+}
+
+.formArea {
+  position: relative;
+  isolation: isolate;
+  grid-area: form;
+  padding: clamp(32px, 6vw, 96px) clamp(24px, 6vw, 96px);
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.formArea::before {
+  content: "";
+  position: absolute;
+  right: -32px;
+  bottom: -32px;
+  z-index: -1;
+  width: min(58%, 520px);
+  aspect-ratio: 1248 / 831;
+  background: url("/bg-contacto.webp") center / contain no-repeat;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.formInner {
+  position: relative;
+  max-width: 720px;
+}
+
+.formTitle {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.formNote {
+  margin: var(--space-2) 0 var(--space-8);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+@media (max-width: 960px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "intro" "form" "process";
+  }
+  .process { padding-top: var(--space-8); }
+}
