@@ -1,31 +1,5 @@
 import Image from "next/image";
-import {
-  ArrowRightIcon,
-  BlocksIcon,
-  BrainCircuitIcon,
-  ChartNoAxesColumnIcon,
-  GlobeIcon,
-  WavesIcon,
-} from "lucide-react";
-import {
-  SiAxios,
-  SiCssmodules,
-  SiExpress,
-  SiFramer,
-  SiGsap,
-  SiNeon,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiNpm,
-  SiNumpy,
-  SiPnpm,
-  SiPostgresql,
-  SiPytorch,
-  SiPython,
-  SiReact,
-  SiSequelize,
-  SiTailwindcss,
-} from "react-icons/si";
+import { ArrowRightIcon } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
 import styles from "./About.module.css";
@@ -73,63 +47,6 @@ const methodology = [
   {
     title: "Evolución y mantenimiento",
     text: "Acompañamos mejoras, ajustes y nuevas etapas con documentación y criterio técnico.",
-  },
-];
-
-const capabilities = [
-  {
-    category: "Frontend",
-    note: "Interfaces rápidas, accesibles y con movimiento cuidado.",
-    items: [
-      { name: "Next.js", Icon: SiNextdotjs },
-      { name: "React", Icon: SiReact },
-      { name: "CSS Modules", Icon: SiCssmodules },
-      { name: "Tailwind CSS", Icon: SiTailwindcss },
-      { name: "GSAP", Icon: SiGsap },
-      { name: "Framer Motion", Icon: SiFramer },
-      { name: "Lenis", Icon: WavesIcon },
-      { name: "React Icons", Icon: BlocksIcon },
-    ],
-  },
-  {
-    category: "Backend",
-    note: "Lógica de negocio, servicios y comunicación entre sistemas.",
-    items: [
-      { name: "Node.js", Icon: SiNodedotjs },
-      { name: "Express", Icon: SiExpress },
-      { name: "Axios", Icon: SiAxios },
-      { name: "APIs REST", Icon: GlobeIcon },
-    ],
-  },
-  {
-    category: "Bases de datos",
-    note: "Modelado, persistencia y consultas para operación real.",
-    items: [
-      { name: "PostgreSQL", Icon: SiPostgresql },
-      { name: "Sequelize", Icon: SiSequelize },
-      { name: "Neon", Icon: SiNeon },
-    ],
-  },
-  {
-    category: "Inteligencia artificial",
-    note: "Asistentes y automatización integrados con criterio.",
-    items: [
-      { name: "Integración con modelos de IA", Icon: BrainCircuitIcon },
-      { name: "Python", Icon: SiPython },
-      { name: "PyTorch", Icon: SiPytorch },
-      { name: "NumPy", Icon: SiNumpy },
-      { name: "Data Analytics", Icon: ChartNoAxesColumnIcon },
-    ],
-  },
-  {
-    category: "Infraestructura y despliegue",
-    note: "Herramientas para construir, publicar y mantener en el tiempo.",
-    items: [
-      { name: "Entornos Next.js", Icon: SiNextdotjs },
-      { name: "npm", Icon: SiNpm },
-      { name: "pnpm", Icon: SiPnpm },
-      { name: "Estándares web", Icon: GlobeIcon },
-    ],
   },
 ];
 
@@ -316,46 +233,6 @@ export default function About() {
               </Reveal>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section
-        className={styles.capabilities}
-        aria-labelledby="capabilities-title"
-      >
-        <div className="container">
-          <Reveal className={styles.capabilitiesHead} distance={12}>
-            <div>
-              <p className={styles.sectionIndex}>04 / Capacidades</p>
-              <h2 id="capabilities-title" className={styles.sectionTitle}>
-                Tecnologías que forman parte de nuestro trabajo diario.
-              </h2>
-            </div>
-          </Reveal>
-
-          <div className={styles.capabilityRows}>
-            {capabilities.map((group, index) => (
-              <Reveal
-                key={group.category}
-                className={styles.capabilityRow}
-                delay={index * 0.03}
-                distance={10}
-              >
-                <div className={styles.capabilityLabel}>
-                  <h3 className={styles.capabilityTitle}>{group.category}</h3>
-                  <p className={styles.capabilityNote}>{group.note}</p>
-                </div>
-                <ul className={styles.capabilityItems}>
-                  {group.items.map(({ name, Icon }) => (
-                    <li key={name} className={styles.capabilityItem}>
-                      <Icon aria-hidden="true" />
-                      <span>{name}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
