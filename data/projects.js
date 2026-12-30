@@ -6,6 +6,10 @@ import envasesBhShot from "@/public/proyectos/envases-bh-full.webp";
 import envasesLaMercedShot from "@/public/proyectos/envases-la-merced-full.webp";
 import experienciasGadolShot from "@/public/proyectos/experiencias-gadol-full.webp";
 import trainningMaxShot from "@/public/proyectos/trainning-max-full.webp";
+import envasesBhMobile from "@/public/proyectos/www.envasesbh.mx-mobile.png";
+import envasesLaMercedMobile from "@/public/proyectos/envaseslamerced.mx-lamerced.png";
+import experienciasGadolMobile from "@/public/proyectos/experienciasgadolrentas.com.mx-mobile.png";
+import trainningMaxMobile from "@/public/blog/trainningmaxgym.com-mobile.png";
 
 export const projects = [
   {
@@ -16,6 +20,7 @@ export const projects = [
       "Fabricante de envases PET en México. Un sitio con catálogo de productos, servicios y proyectos a medida.",
     src: envasesBh,
     screenshot: envasesBhShot,
+    mobileScreenshot: envasesBhMobile,
     scrollTime: 5.5,
     alt: "Logo de Envases BH",
     imageAlt:
@@ -32,6 +37,7 @@ export const projects = [
       "Distribuidor de envases PET al mayoreo. Catálogo de botellas, frascos y tapas, información de sucursales y contacto.",
     src: envasesLaMerced,
     screenshot: envasesLaMercedShot,
+    mobileScreenshot: envasesLaMercedMobile,
     scrollTime: 4.2,
     alt: "Logo de Envases La Merced",
     imageAlt:
@@ -47,6 +53,7 @@ export const projects = [
       "Renta de equipo y mobiliario para eventos en CDMX y Área Metropolitana: carpas, mesas, sillas y equipo de cocina.",
     src: experienciasGadol,
     screenshot: experienciasGadolShot,
+    mobileScreenshot: experienciasGadolMobile,
     scrollTime: 4.8,
     alt: "Logo de Experiencias Gadol Rentas",
     imageAlt:
@@ -62,6 +69,7 @@ export const projects = [
       "Sitio web para Trainning Max Gym, con información de servicios, horarios y contacto para nuevos clientes.",
     src: trainningMax,
     screenshot: trainningMaxShot,
+    mobileScreenshot: trainningMaxMobile,
     scrollTime: 5.2,
     alt: "Logo de Trainning Max Gym",
     imageAlt: "Logo de Trainning Max Gym",

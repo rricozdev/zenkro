@@ -2,7 +2,7 @@
 title: "¿Cuándo necesita una empresa un software a medida?"
 seoTitle: "¿Cuándo necesita software a medida una empresa?"
 slug: "cuando-necesita-una-empresa-software-a-medida"
-description: "Claves para decidir entre adaptar herramientas existentes o construir un software propio: señales, costes ocultos, alcance y mantenimiento."
+description: "Claves para decidir entre adaptar herramientas existentes o construir un software propio: señales, costos ocultos, alcance y mantenimiento."
 date: "2026-11-18"
 author: "Equipo Zenkro"
 category: "Ingeniería de Software"
@@ -35,7 +35,7 @@ Ninguna señal aislada justifica un proyecto. Varias señales repetidas, con imp
 
 ## Cuándo no conviene desarrollar
 
-El software a medida tiene un coste de construcción y otro, igual de real, de mantenimiento. Si el proceso es estándar, cambia poco y ya existe una herramienta madura que lo resuelve, adaptar esa herramienta suele ser la opción sensata.
+El software a medida tiene un costo de construcción y otro, igual de real, de mantenimiento. Si el proceso es estándar, cambia poco y ya existe una herramienta madura que lo resuelve, adaptar esa herramienta suele ser la opción sensata.
 
 También conviene descartar el desarrollo propio si:
 

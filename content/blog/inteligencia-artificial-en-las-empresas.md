@@ -1,6 +1,6 @@
 ---
-title: "Inteligencia artificial en las empresas: usos, costes y límites"
-seoTitle: "IA en las empresas: usos, costes y límites"
+title: "Inteligencia artificial en las empresas: usos, costos y límites"
+seoTitle: "IA en las empresas: usos, costos y límites"
 slug: "inteligencia-artificial-empresas"
 description: "Qué problemas empresariales resuelve bien la inteligencia artificial, qué cuesta operarla y qué límites conviene aceptar antes de construir un producto."
 date: "2026-12-15"
@@ -17,7 +17,7 @@ published: true
 
 La inteligencia artificial entró en la conversación empresarial con promesas muy amplias: atender clientes, generar contenido, analizar documentos y tomar decisiones. En la práctica, aporta valor cuando se aplica a tareas acotadas, con criterios claros y una persona capaz de revisar el resultado.
 
-Para una empresa pequeña o mediana, el objetivo no es “incorporar IA” como etiqueta, sino reducir trabajo repetitivo o mejorar la calidad de una respuesta. Estas son las aplicaciones más realistas, los costes que suelen olvidarse y las limitaciones que conviene aceptar desde el inicio.
+Para una empresa pequeña o mediana, el objetivo no es “incorporar IA” como etiqueta, sino reducir trabajo repetitivo o mejorar la calidad de una respuesta. Estas son las aplicaciones más realistas, los costos que suelen olvidarse y las limitaciones que conviene aceptar desde el inicio.
 
 ## Dónde aporta valor de forma concreta
 
@@ -39,7 +39,7 @@ En datos estructurados, técnicas de aprendizaje automático pueden detectar ano
 
 ## Costes que no suelen aparecer en la demo
 
-Probar un asistente en una interfaz web es rápido. Llevarlo a producción implica costes distintos:
+Probar un asistente en una interfaz web es rápido. Llevarlo a producción implica costos distintos:
 
 - **Uso por consumo:** las APIs de modelos cobran por tokens de entrada y salida. Un piloto con pocas pruebas puede ser económico; un uso intensivo necesita límites y monitoreo.
 - **Procesamiento de documentos:** extraer texto, dividir fragmentos y generar representaciones vectoriales consume tiempo y almacenamiento.
@@ -47,7 +47,7 @@ Probar un asistente en una interfaz web es rápido. Llevarlo a producción impli
 - **Integración:** conectar la herramienta con el CRM, el correo o el sistema interno suele ser la parte más extensa del proyecto.
 - **Evaluación y supervisión:** sin una medición de calidad no se sabe si el modelo mejora o empeora. Preparar casos de prueba y revisar muestras requiere tiempo del equipo.
 
-El coste total debe compararse con el proceso que reemplaza o asiste. Si nadie va a usar la salida o el ahorro no es medible, la aplicación probablemente no debería construirse todavía.
+El costo total debe compararse con el proceso que reemplaza o asiste. Si nadie va a usar la salida o el ahorro no es medible, la aplicación probablemente no debería construirse todavía.
 
 ## Limitaciones que conviene aceptar
 

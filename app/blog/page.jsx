@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FeaturedPost from "@/components/blog/FeaturedPost";
@@ -6,7 +7,7 @@ import BlogCarousel from "@/components/blog/BlogCarousel";
 import Reveal from "@/components/ui/Reveal";
 import { blogCategories } from "@/data/blog";
 import { site } from "@/data/site";
-import { getPublishedPosts } from "@/lib/blog";
+import { formatPostDate, getPublishedPosts } from "@/lib/blog";
 import {
   ORGANIZATION_ID,
   WEBSITE_ID,
@@ -199,46 +200,95 @@ export default function BlogPage() {
               </div>
             </section>
 
-            {rest.length > 0 && (
-              <section
-                className={styles.listing}
-                aria-labelledby="publicaciones-title"
-              >
-                <div className={`container ${styles.inner}`}>
-                  <Reveal className={styles.sectionHead} distance={10}>
-                    <h2 id="publicaciones-title" className={styles.sectionTitle}>
-                      02 / Publicaciones
-                    </h2>
-                    <p className={styles.sectionNote}>
-                      {posts.length} {posts.length === 1 ? "artículo" : "artículos"}
-                    </p>
-                  </Reveal>
-                  <Reveal delay={0.06} distance={14}>
-                    <BlogCarousel
-                      label="Publicaciones del blog"
-                      slides={rest.map((post, index) => ({
-                        key: post.slug,
-                        node: (
-                          <PostCard
-                            post={{
-                              slug: post.slug,
-                              title: post.title,
-                              description: post.description,
-                              category: post.category,
-                              coverImage: post.coverImage,
-                              coverImageAlt: post.coverImageAlt,
-                              date: post.date,
-                              readingTime: post.readingTime,
-                            }}
-                            index={index + 1}
-                          />
-                        ),
-                      }))}
-                    />
-                  </Reveal>
+            <section
+              className={styles.listing}
+              aria-labelledby="publicaciones-title"
+            >
+              <div className={`container ${styles.inner}`}>
+                <div className={styles.listingLayout}>
+                  <div className={styles.listingMain}>
+                    <Reveal className={styles.sectionHead} distance={10}>
+                      <h2
+                        id="publicaciones-title"
+                        className={styles.sectionTitle}
+                      >
+                        02 / Publicaciones
+                      </h2>
+                      <p className={styles.sectionNote}>
+                        {posts.length}{" "}
+                        {posts.length === 1 ? "artículo" : "artículos"}
+                      </p>
+                    </Reveal>
+                    {rest.length > 0 && (
+                      <Reveal delay={0.06} distance={14}>
+                        <BlogCarousel
+                          label="Publicaciones del blog"
+                          slides={rest.map((post, index) => ({
+                            key: post.slug,
+                            node: (
+                              <PostCard
+                                post={{
+                                  slug: post.slug,
+                                  title: post.title,
+                                  description: post.description,
+                                  category: post.category,
+                                  coverImage: post.coverImage,
+                                  coverImageAlt: post.coverImageAlt,
+                                  date: post.date,
+                                  readingTime: post.readingTime,
+                                }}
+                                index={index + 1}
+                              />
+                            ),
+                          }))}
+                        />
+                      </Reveal>
+                    )}
+                  </div>
+
+                  <aside
+                    className={styles.indexAside}
+                    aria-labelledby="indice-title"
+                  >
+                    <Reveal delay={0.08} distance={12}>
+                      <div className={styles.indexHead}>
+                        <h2 id="indice-title" className={styles.sectionTitle}>
+                          Índice de artículos
+                        </h2>
+                        <p className={styles.sectionNote}>
+                          {posts.length}{" "}
+                          {posts.length === 1 ? "artículo" : "artículos"}
+                        </p>
+                      </div>
+                      <ol className={styles.indexList}>
+                        {posts.map((post, index) => (
+                          <li key={post.slug} className={styles.indexItem}>
+                            <span className={styles.indexNumber}>
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <div className={styles.indexBody}>
+                              <Link
+                                href={`/blog/${post.slug}`}
+                                className={styles.indexTitle}
+                              >
+                                {post.title}
+                              </Link>
+                              <p className={styles.indexMeta}>
+                                <time dateTime={post.date}>
+                                  {formatPostDate(post.date)}
+                                </time>
+                                <span aria-hidden="true"> · </span>
+                                {post.readingTime} min
+                              </p>
+                            </div>
+                          </li>
+                        ))}
+                      </ol>
+                    </Reveal>
+                  </aside>
                 </div>
-              </section>
-            )}
+              </div>
+            </section>
           </>
         )}
       </main>
