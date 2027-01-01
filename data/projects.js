@@ -5,11 +5,11 @@ import trainningMax from "@/public/proyectos/trainningmax-v2.webp";
 import envasesBhShot from "@/public/proyectos/envases-bh-full.webp";
 import envasesLaMercedShot from "@/public/proyectos/envases-la-merced-full.webp";
 import experienciasGadolShot from "@/public/proyectos/experiencias-gadol-full.webp";
-import trainningMaxShot from "@/public/proyectos/trainning-max-full.webp";
+import trainningMaxShot from "@/public/proyectos/trainningmaxgym.com-desktop.webp";
 import envasesBhMobile from "@/public/proyectos/www.envasesbh.mx-mobile.png";
 import envasesLaMercedMobile from "@/public/proyectos/envaseslamerced.mx-lamerced.png";
 import experienciasGadolMobile from "@/public/proyectos/experienciasgadolrentas.com.mx-mobile.png";
-import trainningMaxMobile from "@/public/blog/trainningmaxgym.com-mobile.png";
+import trainningMaxMobile from "@/public/proyectos/trainningmaxgym.com-mobile.webp";
 
 export const projects = [
   {
